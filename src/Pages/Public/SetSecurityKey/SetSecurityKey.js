@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 import axios from "../../../utils/axios";
 import GlobalContext from "../../../Context/GlobalContext";
 import logoimage from '../../../utils/logo';
-const docUrl = process.env.REACT_APP_DOCURL;
+import { docsPage } from "../../../utils/docs";
 function SetSecurityKey() {
     const [errorMessage, setErrorMessage] = useState(null)
     const [loading, setLoading] = useState(false)
@@ -66,7 +66,7 @@ function SetSecurityKey() {
                                 <h5 className={classes.headerTitle} style={{ fontSize: '12px' }}>
                                     <span className={classes.subtitleStyle}>
                                         <Translate content="setup2fa.instruction.part1" />
-                                        <a className={classes.wikiDoc} href={docUrl + '/docs/subscription/#2fa--mfa-multiple-factor-authentication'} target="_blank" rel="noreferrer">
+                                        <a className={classes.wikiDoc} href={docsPage('subscription/#2fa--mfa-multiple-factor-authentication')} target="_blank" rel="noreferrer">
                                             <Translate content="setup2fa.instruction.part2" />
                                         </a>{" "}
                                         <Translate content="setup2fa.instruction.part3" />

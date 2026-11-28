@@ -493,6 +493,11 @@ export const englishLanguage = {
             overview: "Overview",
             add: "Add"
         },
+        manageApiKeys: {
+            title: "API keys",
+            overview: "Overview",
+            add: "Add"
+        },
         manageBuckets: {
             title: "Manage buckets",
             overview: "Overview",
@@ -1288,6 +1293,18 @@ export const englishLanguage = {
             errors: {
                 missingEmailInput: "Email is required",
             }
+        },
+        adminApiKeys: {
+            title: "Users' API keys",
+            resource: "API key",
+            add: "Create an API key for a user",
+            addSubtitle: "The key is generated for the chosen user: hand it over, its secret is only shown once.",
+            user: "User (email)",
+            userHint: "The user the key is created for",
+            name: "Name",
+            createdAt: "Created at",
+            empty: "There is no API key yet",
+            deleted: "API key deleted",
         },
         addProject: {
             mainTitle: "Create new project",
@@ -2961,6 +2978,11 @@ export const frenchLanguage = {
             overview: "Aperçu",
             add: "Ajouter"
         },
+        manageApiKeys: {
+            title: "Clefs d'API",
+            overview: "Aperçu",
+            add: "Ajouter"
+        },
         manageBuckets: {
             title: "Gérer les buckets",
             overview: "Aperçu",
@@ -3749,6 +3771,18 @@ export const frenchLanguage = {
             errors: {
                 missingEmailInput: "Email est requis",
             }
+        },
+        adminApiKeys: {
+            title: "Clefs d'API des utilisateurs",
+            resource: "clef d'API",
+            add: "Créer une clef d'API pour un utilisateur",
+            addSubtitle: "La clef est générée pour l'utilisateur choisi : transmettez-la-lui, son secret n'est affiché qu'une fois.",
+            user: "Utilisateur (email)",
+            userHint: "L'utilisateur pour qui la clef est créée",
+            name: "Nom",
+            createdAt: "Créée le",
+            empty: "Il n'y a pas encore de clef d'API",
+            deleted: "Clef d'API supprimée",
         },
         addProject: {
             mainTitle: "Créer un nouveau projet",

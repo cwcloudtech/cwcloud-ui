@@ -280,6 +280,24 @@ export function useSidebarItems() {
       ]
     },
     {
+      id: "/admin/api-keys",
+      items: ["/admin/api-keys", "/admin/api-keys/create"],
+      titleKey: "sidebar.manageApiKeys.title",
+      iconClass: "fa-key",
+      children: [
+        {
+          id: "/admin/api-keys",
+          titleKey: "sidebar.manageApiKeys.overview",
+          path: "/admin/api-keys"
+        },
+        {
+          id: "/admin/api-keys/create",
+          titleKey: "sidebar.manageApiKeys.add",
+          path: "/admin/api-keys/create"
+        }
+      ]
+    },
+    {
       id: "/admin/buckets",
       items: ["/admin/buckets", "/admin/buckets/create"],
       titleKey: "sidebar.manageBuckets.title",

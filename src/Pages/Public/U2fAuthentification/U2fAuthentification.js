@@ -8,9 +8,9 @@ import Translate from "../../../Components/Translate/Translate";
 import AuthLayout from "../../../Components/AuthLayout/AuthLayout";
 import GlobalContext from "../../../Context/GlobalContext";
 import LocalStorageService from "../../../utils/localStorageService";
+import { docsPage } from "../../../utils/docs";
 const apiHost = process.env.REACT_APP_APIURL;
 const apiVersion = process.env.REACT_APP_APIVERSION;
-const docUrl = process.env.REACT_APP_DOCURL;
 
 function U2fAuthentification() {
     const [errorMessage, setErrorMessage] = useState(null)
@@ -70,7 +70,7 @@ function U2fAuthentification() {
             </h1>
             <p className="cw-auth-subtitle">
                 <Translate content="setup2fa.instruction.part1" />
-                <a href={docUrl + '/docs/subscription/#2fa--mfa-multiple-factor-authentication'} target="_blank" rel="noreferrer">
+                <a href={docsPage('subscription/#2fa--mfa-multiple-factor-authentication')} target="_blank" rel="noreferrer">
                     <Translate content="setup2fa.instruction.part2" />
                 </a>{" "}
                 <Translate content="setup2fa.instruction.part3" />

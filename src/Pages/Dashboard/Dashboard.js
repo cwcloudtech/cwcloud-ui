@@ -82,6 +82,8 @@ const MonitorOverview = lazy(() => import("./Pages/User/Observability/MonitorOve
 const KVStorage = lazy(() => import("./Pages/User/KVStorage/Overview/KVStorage"));
 const AddKV = lazy(() => import("./Pages/User/KVStorage/AddKV/AddKV"));
 const EditKV = lazy(() => import("./Pages/User/KVStorage/EditKV/EditKV"));
+const AdminApiKeys = lazy(() => import("./Pages/Admin/AdminApiKeys/AdminApiKeys"));
+const AdminAddApiKey = lazy(() => import("./Pages/Admin/AdminApiKeys/AdminAddApiKey"));
 const PodLogs = lazy(() => import("./Pages/Admin/Kubernetes/ClusterManagement/PodLogs/PodLogs"));
 const PodTerminal = lazy(() => import("./Pages/Admin/Kubernetes/ClusterManagement/PodTerminal/PodTerminal"));
 function Dashboard() {
@@ -254,6 +256,8 @@ function Dashboard() {
                 <Route exact path="/admin/monitors" element={<Monitors />} />
                 <Route exact path="/admin/monitor/add" element={<AddMonitor />} />
                 <Route exact path="/admin/monitor/:id" element={<MonitorOverview />} />
+                <Route exact path="/admin/api-keys" element={<AdminApiKeys />} />
+                <Route exact path="/admin/api-keys/create" element={<AdminAddApiKey />} />
                 <Route
                   exact
                   path="/admin/environment/overview"

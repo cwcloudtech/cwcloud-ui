@@ -8,9 +8,9 @@ import { Spinner } from "reactstrap";
 import Translate from "../../../Components/Translate/Translate";
 import AuthLayout from "../../../Components/AuthLayout/AuthLayout";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
+import { docsPage, termsUrl } from "../../../utils/docs";
 
 function SignUpForm() {
-    const docUrl = process.env.REACT_APP_DOCURL;
     const [userData, setUserData] = useState({
         email: '',
         password: '',
@@ -76,7 +76,7 @@ function SignUpForm() {
       <>
           <p className="cw-auth-subtitle">
             <Translate content="signup.instruction.part1" />{" "}
-            <a href={docUrl + "/docs/subscription"} target="_blank" rel="noreferrer">
+            <a href={docsPage("subscription")} target="_blank" rel="noreferrer">
               <Translate content="signup.instruction.part2" />
             </a>{" "}
             <Translate content="signup.instruction.part3" />
@@ -196,7 +196,7 @@ function SignUpForm() {
             <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} />
             <span>
               <Translate content="signup.acceptTerms" />{" "}
-              <a href={`${process.env.REACT_APP_DOCURL}/docs/terms/`} target="_blank" rel="noreferrer">
+              <a href={termsUrl()} target="_blank" rel="noreferrer">
                 <Translate content="signup.terms" />
               </a>
               .

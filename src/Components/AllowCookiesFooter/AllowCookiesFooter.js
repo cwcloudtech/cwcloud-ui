@@ -4,6 +4,7 @@ import GlobalContext from '../../Context/GlobalContext'
 import classes from './AllowCookiesFooter.module.css';
 import '../../common.css';
 import Translate from '../Translate/Translate'
+import { termsUrl } from "../../utils/docs";
 
 // A discreet floating card (bottom-left, cwclock/strong-fish style) rather
 // than a full-width bar covering the page footer; themed with the design tokens.
@@ -16,7 +17,7 @@ const AllowCookiesFooter = () => {
             </span>
             <p className={classes.cookiesText}>
                 <Translate content="cookies.why" />{' '}
-                <a href={`${process.env.REACT_APP_DOCURL}/docs/terms/`} className={classes.learnMore} target="_blank" rel="noreferrer">
+                <a href={termsUrl()} className={classes.learnMore} target="_blank" rel="noreferrer">
                     <Translate content="cookies.learnMore" />
                 </a>
             </p>
