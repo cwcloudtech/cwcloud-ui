@@ -84,6 +84,8 @@ const AddKV = lazy(() => import("./Pages/User/KVStorage/AddKV/AddKV"));
 const EditKV = lazy(() => import("./Pages/User/KVStorage/EditKV/EditKV"));
 const AdminApiKeys = lazy(() => import("./Pages/Admin/AdminApiKeys/AdminApiKeys"));
 const AdminAddApiKey = lazy(() => import("./Pages/Admin/AdminApiKeys/AdminAddApiKey"));
+const AdminIps = lazy(() => import("./Pages/Admin/AdminIps/AdminIps"));
+const AdminAudit = lazy(() => import("./Pages/Admin/AdminAudit/AdminAudit"));
 const PodLogs = lazy(() => import("./Pages/Admin/Kubernetes/ClusterManagement/PodLogs/PodLogs"));
 const PodTerminal = lazy(() => import("./Pages/Admin/Kubernetes/ClusterManagement/PodTerminal/PodTerminal"));
 function Dashboard() {
@@ -258,6 +260,8 @@ function Dashboard() {
                 <Route exact path="/admin/monitor/:id" element={<MonitorOverview />} />
                 <Route exact path="/admin/api-keys" element={<AdminApiKeys />} />
                 <Route exact path="/admin/api-keys/create" element={<AdminAddApiKey />} />
+                <Route exact path="/admin/ips" element={<AdminIps />} />
+                <Route exact path="/admin/audit" element={<AdminAudit />} />
                 <Route
                   exact
                   path="/admin/environment/overview"

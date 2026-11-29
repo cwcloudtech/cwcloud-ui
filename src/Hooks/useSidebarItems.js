@@ -298,6 +298,24 @@ export function useSidebarItems() {
       ]
     },
     {
+      id: "/admin/ips",
+      items: ["/admin/ips", "/admin/audit"],
+      titleKey: "sidebar.manageSecurity.title",
+      iconClass: "fa-shield-halved",
+      children: [
+        {
+          id: "/admin/ips",
+          titleKey: "sidebar.manageSecurity.ips",
+          path: "/admin/ips"
+        },
+        {
+          id: "/admin/audit",
+          titleKey: "sidebar.manageSecurity.audit",
+          path: "/admin/audit"
+        }
+      ]
+    },
+    {
       id: "/admin/buckets",
       items: ["/admin/buckets", "/admin/buckets/create"],
       titleKey: "sidebar.manageBuckets.title",

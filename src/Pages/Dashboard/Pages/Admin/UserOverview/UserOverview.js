@@ -27,6 +27,7 @@ import LoadingButton from '../../../../../Components/LoadingButton/LoadingButton
 import colors from '../../../../../Context/Colors';
 import InfoCard from '../../../../../Components/Cards/InfoCard/InfoCard';
 import Identicon from '../../../../../Components/Identicon/Identicon';
+import UserIps from '../AdminIps/UserIps';
 
 function UserOverview() {
     const { userId } = useParams()
@@ -290,6 +291,11 @@ function UserOverview() {
                                 </tbody>
                             </Table>
                         </Row>
+                    </Col>
+                </Row>
+                <Row>
+                    <Col>
+                        <UserIps userId={userId} />
                     </Col>
                 </Row>
             </Container>
