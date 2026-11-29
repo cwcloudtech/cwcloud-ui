@@ -134,9 +134,21 @@ export function ipColumns(context, { onChange, onBan, showUsers = true }) {
       sortable: false,
       renderCell: (params) => {
         const geo = params.row.geo || {};
+        const location = locationOf(geo);
+        const details = [geo.org || geo.isp, geo.asn, geo.timezone, geo.source].filter(Boolean).join(" · ");
+        const title = location ? (
+          <>
+            <div>{location}</div>
+            {details && <div>{details}</div>}
+          </>
+        ) : (
+          details || t("noGeo")
+        );
         return (
-          <Tooltip title={[geo.org || geo.isp, geo.asn, geo.timezone, geo.source].filter(Boolean).join(" · ") || t("noGeo")}>
-            <span>{flagOf(geo.countryCode)} {locationOf(geo) || "-"}</span>
+          <Tooltip title={title}>
+            <span style={{ display: "block", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {flagOf(geo.countryCode)} {location || "-"}
+            </span>
           </Tooltip>
         );
       },

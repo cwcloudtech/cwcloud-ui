@@ -28,7 +28,9 @@ const handleApiError = (error) => {
         let blocked_account = error.response.status === 403 && i18n_code === "blocked_account"
         let account_not_confirmed = error.response.status === 403 && i18n_code === "account_not_confirmed"
         error_msg = counterpart(`error_codes.${error.response.status}`)
-        redirect_home = error.response.status === 401 || blocked_account || account_not_confirmed
+        //? at login, an unconfirmed account is sent to the page that mails a new confirmation link instead
+        let login_call = isNotEmpty(error.config) && error.config.url === "/auth/login"
+        redirect_home = error.response.status === 401 || blocked_account || (account_not_confirmed && !login_call)
 
         if (isNotBlank(i18n_code)) {
             error_msg = counterpart(`error_codes.${i18n_code}`)

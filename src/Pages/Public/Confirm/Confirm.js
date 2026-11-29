@@ -7,11 +7,12 @@ import LoadingButton from '../../../Components/LoadingButton/LoadingButton';
 import GlobalContext from '../../../Context/GlobalContext';
 import Translate from '../../../Components/Translate/Translate';
 import BackGroundImage from "../../../assets/images/background.png"
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import logoimage from '../../../utils/logo';
 
 const Confirm = (props) => {
-    const [emailAdr, setEmailAdr] = useState('');
+    const location = useLocation()
+    const [emailAdr, setEmailAdr] = useState(location.state?.email || '');
     const [loadingRequest, setLoadingRequest] = useState(false)
     const context = useContext(GlobalContext)
 
@@ -25,6 +26,7 @@ const Confirm = (props) => {
                 setLoadingRequest(false)
                 toast.success(context.counterpart('confirm.messageSent'))
             })
+            .catch(() => setLoadingRequest(false))
     };
 
     return (
@@ -40,8 +42,11 @@ const Confirm = (props) => {
                         <Row className={classes.form}>
                             <Col style={{ padding: "0" }}>
                                 <h4 className={classes.headerTitle}>
-                                    Verify your email
+                                    <Translate content="confirm.title" />
                                 </h4>
+                                <p style={{ color: "rgb(130,130,130)", fontSize: "14px" }}>
+                                    <Translate content="confirm.description" />
+                                </p>
                             </Col>
                             <Col style={{ padding: "0" }}>
                                 <Form>

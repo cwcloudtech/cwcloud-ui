@@ -55,11 +55,14 @@ function LoginForm() {
                     }
                 }
                 else {
-                    toast.error(context.counterpart('login.error.accountNotActivated') + ' ' + process.env.REACT_APP_EMAIL)
+                    toast.error(context.counterpart('login.error.accountNotActivated'))
                 }
             })
             .catch(error => {
                 setLoadingSubmit(false)
+                //? the account isn't confirmed yet: offer to mail a new confirmation link
+                if (error?.response?.data?.i18n_code === 'account_not_confirmed')
+                    navigate('/confirm', { state: { email: email } })
             })
     }
     if (loading)

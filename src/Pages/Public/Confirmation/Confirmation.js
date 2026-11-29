@@ -1,21 +1,26 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import axios from '../../../utils/axios';
 import counterpart from '../../../utils/counterpart';
-import useRedirect from '../../../utils/redirect';
 
-const Confirmation = (props) => {
+// The link mailed at signup: confirms (activates) the account then goes to the login.
+// On an expired or invalid link (the error is toasted by axios), ask for a new one.
+const Confirmation = () => {
     const { token } = useParams()
+    const navigate = useNavigate()
 
     useEffect(() => {
         axios.post(`/user/confirm/${token}`)
-            .then((res) => {
+            .then(() => {
                 toast.success(counterpart('confirm.successMessage'))
+                navigate('/', { replace: true })
             })
-    }, [token]);
-
-    useRedirect('/', 1000)
+            .catch((error) => {
+                const code = error?.response?.data?.i18n_code
+                navigate(code === 'user_already_confirmed' ? '/' : '/confirm', { replace: true })
+            })
+    }, [token, navigate]);
 
     return <div></div>;
 };

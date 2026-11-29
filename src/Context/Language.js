@@ -9,6 +9,7 @@
 // inputs error 1100
 export const englishLanguage = {
     error_codes: {
+        "confirmation_link_expired": "This confirmation link has expired: ask for a new one below",
         "ip_banned": "Your IP address has been banned",
         "ip_ban_admin": "This IP address is used by an admin account: it can't be banned",
         "ip_ban_self": "You can't ban your own IP address",
@@ -98,7 +99,7 @@ export const englishLanguage = {
         "registry_not_found": "Registry not found",
         "permission_denied": "Permission denied",
         "auth_failed": "Authentication failed",
-        "account_not_confirmed": "Your account has not been confirmed yet",
+        "account_not_confirmed": "Your account has not been confirmed yet: open the link in the confirmation email, or ask for a new one",
         "blocked_account": "Your account has been blocked",
         "missing_info_for_login": "Missing informations for login",
         "provide_bucket_name": "Please provide bucket name",
@@ -353,6 +354,8 @@ export const englishLanguage = {
         }
     },
     confirm: {
+        title: "Confirm your account",
+        description: "Enter your email to receive a new confirmation link.",
         messageSent: "The confirmation email has been sent with success",
         inputEmail: "Enter your email",
         successMessage: "User successfully confirmed",
@@ -383,7 +386,7 @@ export const englishLanguage = {
         forgottenpassword: "Forgot password?",
         goBackToLogin: "Go back to login",
         error: {
-            accountNotActivated: "Your account isn't currently activated. Contact an administrator using this email: "
+            accountNotActivated: "Your account isn't confirmed yet: open the link in the confirmation email we sent you."
         }
     },
     setup2fa: {
@@ -2567,6 +2570,7 @@ export const englishLanguage = {
 
 export const frenchLanguage = {
     error_codes: {
+        "confirmation_link_expired": "Ce lien de confirmation a expiré : demandez-en un nouveau ci-dessous",
         "ip_banned": "Votre adresse IP a été bannie",
         "ip_ban_admin": "Cette adresse IP est utilisée par un compte administrateur : elle ne peut pas être bannie",
         "ip_ban_self": "Vous ne pouvez pas bannir votre propre adresse IP",
@@ -2655,7 +2659,7 @@ export const frenchLanguage = {
         "registry_not_found": "Registry introuvable",
         "permission_denied": "Autorisation refusée",
         "auth_failed": "Échec de l'authentification",
-        "account_not_confirmed": "Votre compte n'a pas encore été confirmé",
+        "account_not_confirmed": "Votre compte n'a pas encore été confirmé : ouvrez le lien de l'email de confirmation, ou demandez-en un nouveau",
         "blocked_account": "Votre compte a été bloqué",
         "missing_info_for_login": "Informations manquantes pour la connexion",
         "provide_bucket_name": "Veuillez fournir le nom du bucket",
@@ -2907,6 +2911,8 @@ export const frenchLanguage = {
         },
     },
     confirm: {
+        title: "Confirmez votre compte",
+        description: "Saisissez votre email pour recevoir un nouveau lien de confirmation.",
         messageSent: "L'email de confirmation a été envoyé avec succès",
         inputEmail: "Tapez votre email",
         successMessage: "Utilisateur confirmé avec succès",
@@ -2937,7 +2943,7 @@ export const frenchLanguage = {
         forgottenpassword: "Mot de passe oublié",
         goBackToLogin: "Retour à la connexion",
         error: {
-            accountNotActivated: "Votre compte n'est pas activé actuellement. Contactez un administrateur en utilisant cet e-mail: "
+            accountNotActivated: "Votre compte n'est pas encore confirmé : ouvrez le lien de l'email de confirmation que nous vous avons envoyé."
         }
     },
     setup2fa: {
