@@ -17,6 +17,8 @@ import formateDate from '../../../../../utils/FormateDate';
 import filteredListWithoutRemovedElement from "../../../../../utils/filter";
 import DataTable from '../../../../../Components/Table/DataTable';
 import DeleteModal from '../../../../../Components/Modal/DeleteModal';
+import DuplicateEnvironmentModal from '../../../../../Components/Modal/DuplicateEnvironmentModal';
+import CustomCopyIcon from '../../../../../Components/CustomIcon/CustomCopyIcon';
 import { toast } from 'react-toastify';
 import InputAdornment from '@mui/material/InputAdornment';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
@@ -30,6 +32,7 @@ function EnvironmentsPage(props) {
     const [loadingDeleteEnv, setLoadingDeleteEnv] = useState(false)
     const [selectedEnvironment, setSeletedEnvironment] = useState(null)
     const [loadingUpload, setLoadingUpload] = useState(false)
+    const [duplicateTarget, setDuplicateTarget] = useState(null)
     const uploadFileRef = useRef(null)
     const navigate = useNavigate()
     const columns = [
@@ -44,7 +47,14 @@ function EnvironmentsPage(props) {
                     e.stopPropagation();
                     preDeleteEnvironmentHandler(params.id)
                 };
-                return (<CustomDeleteIcon onClick={onClick} />)
+                const onDuplicate = (e) => {
+                    e.stopPropagation();
+                    setDuplicateTarget(params.row)
+                };
+                return (<>
+                    <CustomCopyIcon title={counterpart('dashboard.environmentsPage.duplicate.action')} onClick={onDuplicate} />
+                    <CustomDeleteIcon onClick={onClick} />
+                </>)
             }
         }
     ];
@@ -112,6 +122,15 @@ function EnvironmentsPage(props) {
             containerStyles={props.containerStyles}
             title={context.counterpart('dashboard.environmentsPage.title')}
         >
+            <DuplicateEnvironmentModal
+                open={duplicateTarget !== null}
+                environment={duplicateTarget}
+                onClose={() => setDuplicateTarget(null)}
+                onDuplicated={(env) => {
+                    setDuplicateTarget(null)
+                    setEnvironments([...environments, env])
+                    setFiltredEnvironments([...filtredEnvironments, env])
+                }} />
             <DeleteModal resourceName={'environment'} isOpen={showConfirmDeleteModal} toggle={() => setShowConfirmDeleteModal(!showConfirmDeleteModal)} onDelete={deleteEnvironmentHandler} name={selectedEnvironment?.name} loading={loadingDeleteEnv} />
             <Row>
                 <Col>

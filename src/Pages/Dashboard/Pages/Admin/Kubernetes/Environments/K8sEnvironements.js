@@ -8,6 +8,8 @@ import GlobalContext from "../../../../../../Context/GlobalContext";
 import formateDate from "../../../../../../utils/FormateDate";
 import CardComponent from "../../../../../../Components/Cards/CardComponent/CardComponent";
 import DeleteModal from "../../../../../../Components/Modal/DeleteModal";
+import DuplicateEnvironmentModal from "../../../../../../Components/Modal/DuplicateEnvironmentModal";
+import CustomCopyIcon from "../../../../../../Components/CustomIcon/CustomCopyIcon";
 import Translate from "../../../../../../Components/Translate/Translate";
 import { InputAdornment, TextField } from "@mui/material";
 import Fade from "@mui/material/Fade";
@@ -28,6 +30,7 @@ export default function K8sEnvironements(props) {
   const [envs, setEnvs] = useState([]);
   const [selectedEnv, setSelectedEnv] = useState(null);
   const [loadingUpload, setLoadingUpload] = useState(false);
+  const [duplicateTarget, setDuplicateTarget] = useState(null);
   const uploadFileRef = useRef(null);
   const navigate = useNavigate();
 
@@ -80,7 +83,19 @@ export default function K8sEnvironements(props) {
           e.stopPropagation();
           onPreDeleteHandler(params.id);
         };
-        return <CustomDeleteIcon onClick={onClick} />;
+        const onDuplicate = (e) => {
+          e.stopPropagation();
+          setDuplicateTarget(params.row);
+        };
+        return (
+          <>
+            <CustomCopyIcon
+              title={counterpart("dashboard.environmentsPage.duplicate.action")}
+              onClick={onDuplicate}
+            />
+            <CustomDeleteIcon onClick={onClick} />
+          </>
+        );
       },
     },
   ];
@@ -214,6 +229,16 @@ export default function K8sEnvironements(props) {
       subtitle={counterpart("dashboard.k8sEnvironments.explore.description")}
       link={counterpart("dashboard.k8sEnvironments.explore.learnMore")}
     >
+      <DuplicateEnvironmentModal
+        open={duplicateTarget !== null}
+        environment={duplicateTarget}
+        onClose={() => setDuplicateTarget(null)}
+        onDuplicated={(env) => {
+          setDuplicateTarget(null);
+          setEnvs([...envs, env]);
+          setFilteredEnv([...filteredEnv, env]);
+        }}
+      />
       <DeleteModal
         resourceName={"environment"}
         multi={multiSelection}

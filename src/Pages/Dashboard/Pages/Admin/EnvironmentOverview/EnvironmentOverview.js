@@ -2,7 +2,7 @@ import Button from '@mui/material/Button';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import TextField from '@mui/material/TextField';
 import { useContext, useEffect, useState } from 'react';
-import { NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Translate from '../../../../../Components/Translate/Translate';
 import { Col, Container, Row, Spinner } from "reactstrap";
@@ -13,6 +13,7 @@ import LoadingButton from '../../../../../Components/LoadingButton/LoadingButton
 import LoadingSpinner from '../../../../../Components/LoadingSpinner/LoadingSpinner';
 import ArgModal from '../../../../../Components/Modal/InputModals/ArgModal';
 import EditorModal from '../../../../../Components/Modal/EditorModal';
+import DuplicateEnvironmentModal from '../../../../../Components/Modal/DuplicateEnvironmentModal';
 import SubdomainModal from '../../../../../Components/Modal/InputModals/SubdomainModal';
 import ArgTable from '../../../../../Components/Table/ArgTable';
 import SubdomainTable from '../../../../../Components/Table/SubdomainTable';
@@ -36,6 +37,8 @@ function EnvironmentOverview(props) {
     const [allRoles, setAllRoles] = useState([])
     const [unselectedRoles, setUnselectedRoles] = useState([])
     const [loadingExport, setLoadingExport] = useState(false)
+    const [showDuplicate, setShowDuplicate] = useState(false)
+    const navigate = useNavigate()
     const [selectedRoles, setSelectedRoles] = useState([])
     const [args, setArgs] = useState([])
     const { id } = useParams()
@@ -71,7 +74,7 @@ function EnvironmentOverview(props) {
                 })
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [loadingRoles, allRoles])
+    }, [loadingRoles, allRoles, id])
 
     const exportEnvironmentHandler = () => {
         setLoadingExport(true)
@@ -137,6 +140,14 @@ function EnvironmentOverview(props) {
     else
         return (
             <div>
+                <DuplicateEnvironmentModal
+                    open={showDuplicate}
+                    environment={environment}
+                    onClose={() => setShowDuplicate(false)}
+                    onDuplicated={(env) => {
+                        setShowDuplicate(false)
+                        navigate(`/admin/environment/${env.id}`)
+                    }} />
                 <ArgModal
                     title={
                     selectedArg
@@ -172,6 +183,7 @@ function EnvironmentOverview(props) {
                     </Row>
                     <Row>
                         <Col style={{ marginTop: '20px', display: 'flex', justifyContent: 'flex-end' }}>
+                            <LoadingButton icon="fa-solid fa-clone" style={{ marginRight: '10px' }} onClick={() => setShowDuplicate(true)}><Translate content="dashboard.environmentsPage.duplicate.action" /></LoadingButton>
                             <LoadingButton icon="fa-solid fa-file-export" loading={loadingExport} onClick={exportEnvironmentHandler}>Export</LoadingButton>
                         </Col>
                     </Row>

@@ -2309,6 +2309,20 @@ export const englishLanguage = {
             createEnvironment: "Create a new environment",
             addEnvironment: "Add new environment",
             importEnvironment: "Import an environment",
+            duplicate: {
+                action: "Duplicate",
+                title: "Duplicate the environment %(name)s",
+                name: "New environment name",
+                path: "New environment path",
+                submit: "Duplicate",
+                success: "Environment %(name)s successfully created",
+                errors: {
+                    nameRequired: "The name is required",
+                    pathRequired: "The path is required",
+                    nameTaken: "An environment with this name already exists",
+                    pathTaken: "An environment with this path already exists"
+                }
+            },
             table: {
                 id: "ID",
                 name: "Name",
@@ -4845,6 +4859,20 @@ export const frenchLanguage = {
             createEnvironment: "Créer un nouvel environnement",
             addEnvironment: "Ajouter un nouvel environnement",
             importEnvironment: "Importer un environnement",
+            duplicate: {
+                action: "Dupliquer",
+                title: "Dupliquer l'environnement %(name)s",
+                name: "Nom du nouvel environnement",
+                path: "Chemin du nouvel environnement",
+                submit: "Dupliquer",
+                success: "Environnement %(name)s créé avec succès",
+                errors: {
+                    nameRequired: "Le nom est obligatoire",
+                    pathRequired: "Le chemin est obligatoire",
+                    nameTaken: "Un environnement avec ce nom existe déjà",
+                    pathTaken: "Un environnement avec ce chemin existe déjà"
+                }
+            },
             table: {
                 id: "ID",
                 name: "Nom",
