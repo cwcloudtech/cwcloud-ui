@@ -1,0 +1,41 @@
+.cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+
+.text {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.copy {
+    display: inline-flex;
+    flex: none;
+}
+
+.copy svg {
+    font-size: 18px;
+}
+
+/* The colors, radius and font size come from the global MUI tooltip theme. */
+.tooltip {
+    max-width: min(480px, 90vw) !important;
+    border: 1px solid var(--cw-border);
+}
+
+.preview {
+    max-height: 300px;
+    margin: 0;
+    overflow: auto;
+    color: inherit;
+    font-size: inherit;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

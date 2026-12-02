@@ -229,6 +229,10 @@ export const englishLanguage = {
     },
     common: {
         ok: "OK",
+        payload: {
+            copy: "Copy the payload",
+            copied: "Payload copied",
+        },
         button: {
             create: "Create",
             add: "Add",
@@ -751,7 +755,6 @@ export const englishLanguage = {
                 successDelete: "Invocation successfuly deleted",
                 successTruncate: "All invocations cleared with success",
                 successInvoked: "Function invoked with success",
-                successResultCopy: "Result copied with success",
                 noInvocations: "There's no invocations yet",
                 errorInvoked: "An error occured while invoking the function",
                 inProgress: "In progress",
@@ -766,7 +769,6 @@ export const englishLanguage = {
                 placeholder: "Put the arg's value here"
             },
             actions: {
-                copyResult: "Copy result",
                 rerunInvocation: "Re-run invocation"
             }
         },
@@ -2801,6 +2803,10 @@ export const frenchLanguage = {
     },
     common: {
         ok: "OK",
+        payload: {
+            copy: "Copier le contenu",
+            copied: "Contenu copié",
+        },
         button: {
             create: "Créer",
             import: "Importer",
@@ -3322,7 +3328,6 @@ export const frenchLanguage = {
                 successDelete: "Invocation supprimée avec succès",
                 successTruncate: "Invocations supprimées avec succès",
                 successInvoked: "Fonction invoquée avec succès",
-                successResultCopy: "Résultat copié avec succès",
                 noInvocations: "Pas encore d'invocations",
                 errorInvoked: "Erreur lors de l'invocation de la fonction",
                 inProgress: "En cours",
@@ -3337,7 +3342,6 @@ export const frenchLanguage = {
                 placeholder: "Mettre la valeur de l'argument ici"
             },
             actions: {
-                copyResult: "Copier le résultat",
                 rerunInvocation: "Relancer l'invocation"
             }
         },
