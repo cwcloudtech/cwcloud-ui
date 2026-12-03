@@ -1,10 +1,13 @@
-# Cwcloud CE Web UI
+# CWCloud CE Web UI
+
+This is the web console of the **CWCloud Community Edition (CE)**. It also exists in Enterprise Edition (EE).
+
+You'll find more documentation on https://www.cwcloud.tech, for both editions: each page is tagged [CE](https://www.cwcloud.tech/docs/tags/ce) and/or [EE](https://www.cwcloud.tech/docs/tags/ee).
 
 ## Git mirrors
 
-* Main mirror: https://gitlab.comwork.io/oss/cwcloud/cwcloud-ui.git
-* Github mirror: https://github.com/comworkio/cwcloud-ui.git
-* Gitlab mirror: https://gitlab.com/ineumann/cwcloud-ui.git
+* Main mirror: https://gitlab.cwcloud.tech/oss/cwcloud/cwcloud-ui.git
+* Github mirror: https://github.com/cwcloudtech/cwcloud-ui.git
 
 ## Getting started
 
@@ -64,7 +67,7 @@ You'll be able to see the web console on http://localhost:3000
 
 ## Using a local API (fullstack dev)
 
-You can use a localhost version of this API following the `README.md` of this repository: https://gitlab.comwork.io/comwork/infrastructure/comwork-cloud-api
+You can use a localhost version of this API following the `README.md` of this repository: https://github.com/cwcloudtech/cwcloud-api
 
 And updating this environment variable: `REACT_APP_APIURL=http://localhost:8000`
 
