@@ -8,6 +8,7 @@ import colors from '../../Context/Colors';
 import Markdown from '../Markdown/Markdown';
 import ReplyTicketModal from '../Modal/ReplyTicketModal';
 import { formatDateTime } from '../../utils/FormateDate';
+import CopyMessageButton from './CopyMessageButton';
 import Translate from '../Translate/Translate'
 
 const MessageEntered = ({ ticket_id, reply_id, text, user, creation_date, change_date }) => {
@@ -143,6 +144,7 @@ const MessageEntered = ({ ticket_id, reply_id, text, user, creation_date, change
             ? <span>(<Translate content="common.state.edited" />) {changeDate} </span>
             : <span>{creation_date} </span>
           }
+          <CopyMessageButton text={replyText} />
           {
             user.email === context.user.email &&
             <span>| <Link onClick={() => onPreUpdateHandler()} style={{ color: colors.link[_mode] }}><Translate content="common.button.edit" /></Link></span>

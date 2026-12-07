@@ -285,6 +285,8 @@ export const englishLanguage = {
             webUi: "Web UI",
         },
         message: {
+            copyMessage: "Copy the message",
+            messageCopied: "Message copied to the clipboard",
             thisFieldIsRequired: "This field is required",
             pleaseEnterAnEmail: "Please enter an email",
             invalidEmail: "Invalid email",
@@ -2858,6 +2860,8 @@ export const frenchLanguage = {
             webUi: "Interface web",
         },
         message: {
+            copyMessage: "Copier le message",
+            messageCopied: "Message copié dans le presse-papiers",
             thisFieldIsRequired: "Ce champ est obligatoire",
             invalidEmail: "Email invalide",
             pleaseEnterAnEmail: "Veuillez entrer un email",

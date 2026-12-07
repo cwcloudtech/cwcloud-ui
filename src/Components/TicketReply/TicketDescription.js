@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import GlobalContext from '../../Context/GlobalContext';
 import colors from '../../Context/Colors';
 import Markdown from '../Markdown/Markdown';
+import CopyMessageButton from './CopyMessageButton';
 
 const TicketDescription = (props) => {
     const context = useContext(GlobalContext);
@@ -17,10 +18,14 @@ const TicketDescription = (props) => {
         boxShadow: colors.shadow[_mode],
         textAlign: 'left',
         minWidth: 0,
+        position: 'relative',
     };
 
     return (
         <div style={card}>
+            <div style={{ position: 'absolute', top: '8px', right: '10px' }}>
+                <CopyMessageButton text={props.reply.message} />
+            </div>
             <Markdown>{props.reply.message}</Markdown>
         </div>
     )
