@@ -326,6 +326,8 @@ export const englishLanguage = {
             generate: "Generate api key",
             downloadConfigFile: "Download config file",
             title: "Api keys",
+            search: "Search",
+            searchPlaceholder: "Search for an API key by name",
             generated: "Generated API key",
             warning: {
                 part1: "WARNING. The Secret Key will be shown only once.",
@@ -2901,6 +2903,8 @@ export const frenchLanguage = {
             generate: "Générer une clef",
             downloadConfigFile: "Télécharger le fichier de configuration",
             title: "Clefs d'API",
+            search: "Rechercher",
+            searchPlaceholder: "Rechercher une clef d'API par nom",
             generated: "Clef générée",
             warning: {
                 part1: "ATTENTION. La clef ne sera affichée qu'une seule fois.",

@@ -5,4 +5,12 @@ const filteredListWithoutRemovedElement = (id, list) => {
     return _list
 }
 
+// The rows whose name contains the search term (case-insensitive): the search
+// filter of the datatables.
+export const filterByName = (list, search) => {
+    const term = String(search || "").trim().toLowerCase()
+    const rows = Array.isArray(list) ? list : []
+    return term ? rows.filter(row => String(row?.name || "").toLowerCase().includes(term)) : rows
+}
+
 export default filteredListWithoutRemovedElement;

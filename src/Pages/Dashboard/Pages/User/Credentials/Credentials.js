@@ -11,12 +11,14 @@ import { toast } from 'react-toastify';
 import CustomDeleteIcon from '../../../../../Components/CustomIcon/CustomDeleteIcon';
 import DeleteModal from '../../../../../Components/Modal/DeleteModal';
 import formateDate from '../../../../../utils/FormateDate';
-import filteredListWithoutRemovedElement from "../../../../../utils/filter";
+import filteredListWithoutRemovedElement, { filterByName } from "../../../../../utils/filter";
 import AddApiKeyModal from './AddApiKeyModal/AddApiKeyModal';
 import GeneratedApiKeyModal from './GeneratedApiKeyModal/GeneratedApiKeyModal';
 import AddAccessModal from './AddAccessModal/AddAccessModal';
 import Translate from "../../../../../Components/Translate/Translate";
 import Tooltip from '@mui/material/Tooltip';
+import { InputAdornment, Stack, TextField } from '@mui/material';
+import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import Fade from '@mui/material/Fade';
 import CardComponent from '../../../../../Components/Cards/CardComponent/CardComponent';
 import CustomDownloadIcon from '../../../../../Components/CustomIcon/CustomDownloadIcon';
@@ -42,10 +44,11 @@ function Credentials() {
     const [userInstances, setUserInstances] = useState([])
     const [userRegistries, setUserRegistries] = useState([])
     const [loadingAddAccess, setLoadingAddAccess] = useState(false)
-    const [accesses, setAccesses] = useState({})
+    const [accesses, setAccesses] = useState([])
     const [showQrModal, setShowQrModal] = useState(false)
     const [loadingQr, setLoadingQr] = useState(false)
     const [qrImageUrl, setQrImageUrl] = useState('')
+    const [search, setSearch] = useState('')
 
     useEffect(() => {
         context.setIsGlobal(true)
@@ -56,7 +59,7 @@ function Credentials() {
 
         axios.get('/access')
             .then(res => {
-                setAccesses(res.data.access)
+                setAccesses(res.data.access || [])
             })
         axios.get('/user/resources')
             .then(res => {
@@ -157,16 +160,19 @@ function Credentials() {
                 toast.success("Access successfully revoked")
                 setShowConfirmDeleteAccessModal(false)
             })
+            .catch(() => setLoadingDeletion(false))
     }
 
     const addAccessHandler = (access) => {
         setLoadingAddAccess(true)
         axios.post('/access', access)
             .then(res => {
-                setAccesses([...access, res.data.access])
+                //? the access created by the API (the payload sent isn't a list)
+                setAccesses(previous => [...(previous || []), res.data.access])
                 setLoadingAddAccess(false)
                 setShowAddAccessModal(false)
             })
+            .catch(() => setLoadingAddAccess(false))
     }
 
     const downloadConfigFileHandler = (api_key_id) => {
@@ -252,25 +258,34 @@ function Credentials() {
             </Modal>
             <GeneratedApiKeyModal isOpen={showGeneratedApiKeyModal} apiKey={createdApiKey} toggle={() => setShowGeneratedApiKeyModal(!showGeneratedApiKeyModal) && setCreatedApiKey({})} />
             <CardComponent>
-                <Row>
-                    <Col md="11">
-                        <h1 className="mainTitleText" style={{color: colors.mainText[_mode]}}>
-                            <Translate content="iam.apikey.title" />
-                        </h1>
-                    </Col>
-                    <Col className='text-end'>
-                        <div style={{ paddingBottom: "20px"}}>
-                            <Tooltip TransitionComponent={Fade} TransitionProps={{ timeout: 600 }} title={<p className="tootltipValue">
-                                <Translate content="iam.apikey.generate" />
-                            </p>} placement="left">
-                                <LoadingButton icon="fa-solid fa-plus" className="cw-toolbar-button" onClick={() => setShowAddApiKeyModal(true)}><Translate content="common.button.add" /></LoadingButton>
-                            </Tooltip>
-                        </div>
-                    </Col>
-                </Row>
+                <h1 className="mainTitleText" style={{color: colors.mainText[_mode], marginBottom: "24px"}}>
+                    <Translate content="iam.apikey.title" />
+                </h1>
+                <Stack direction="row" alignItems="center" justifyContent="flex-end" sx={{ paddingBottom: "20px", flexWrap: "wrap", rowGap: 1 }}>
+                    <TextField
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      label={context.counterpart("iam.apikey.search")}
+                      placeholder={context.counterpart("iam.apikey.searchPlaceholder")}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <SearchOutlinedIcon />
+                          </InputAdornment>
+                        ),
+                      }}
+                      size="small"
+                      sx={{ flexGrow: 1, minWidth: 200 }}
+                    />
+                    <Tooltip TransitionComponent={Fade} TransitionProps={{ timeout: 600 }} title={<p className="tootltipValue">
+                        <Translate content="iam.apikey.generate" />
+                    </p>} placement="left">
+                        <LoadingButton icon="fa-solid fa-plus" className="cw-toolbar-button" onClick={() => setShowAddApiKeyModal(true)}><Translate content="common.button.add" /></LoadingButton>
+                    </Tooltip>
+                </Stack>
                 <DataTable
                     columns={columns}
-                    rows={apiKeys} />
+                    rows={filterByName(apiKeys, search)} />
             </CardComponent>
             <br />
             <CardComponent>

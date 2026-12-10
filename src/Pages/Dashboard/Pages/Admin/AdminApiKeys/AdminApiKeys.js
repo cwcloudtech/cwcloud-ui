@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Stack, Tooltip } from "@mui/material";
+import { InputAdornment, Stack, TextField, Tooltip } from "@mui/material";
+import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import axios from "../../../../../utils/axios";
@@ -12,6 +13,7 @@ import CustomCopyIcon from "../../../../../Components/CustomIcon/CustomCopyIcon"
 import LoadingButton from "../../../../../Components/LoadingButton/LoadingButton";
 import Translate from "../../../../../Components/Translate/Translate";
 import formateDate from "../../../../../utils/FormateDate";
+import { filterByName } from "../../../../../utils/filter";
 
 // Every user's API keys, for the admins (never their secret: the copy button
 // fetches the value on demand).
@@ -21,6 +23,7 @@ function AdminApiKeys(props) {
   const [apiKeys, setApiKeys] = useState([]);
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [search, setSearch] = useState("");
   const t = (key, params) => context.counterpart(`dashboard.adminApiKeys.${key}`, params);
 
   const fetchApiKeys = () =>
@@ -78,7 +81,22 @@ function AdminApiKeys(props) {
   return (
     <CardComponent containerStyles={props.containerStyles} title={t("title")}>
       <DeleteModal resourceName={t("resource")} isOpen={!!toDelete} toggle={() => setToDelete(null)} onDelete={remove} name={toDelete?.name} loading={deleting} />
-      <Stack direction="row" justifyContent="flex-end" sx={{ paddingBottom: "10px" }}>
+      <Stack direction="row" alignItems="center" justifyContent="flex-end" sx={{ paddingBottom: "20px", flexWrap: "wrap", rowGap: 1 }}>
+        <TextField
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          label={context.counterpart("iam.apikey.search")}
+          placeholder={context.counterpart("iam.apikey.searchPlaceholder")}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchOutlinedIcon />
+              </InputAdornment>
+            ),
+          }}
+          size="small"
+          sx={{ flexGrow: 1, minWidth: 200 }}
+        />
         <Tooltip title={t("add")} placement="bottom">
           <LoadingButton icon="fa-solid fa-plus" className="cw-toolbar-button" onClick={() => navigate("/admin/api-keys/create")}>
             <Translate content="common.button.add" />
@@ -91,7 +109,7 @@ function AdminApiKeys(props) {
         createMessage={t("add")}
         createUrl="/admin/api-keys/create"
         columns={columns}
-        rows={apiKeys}
+        rows={filterByName(apiKeys, search)}
       />
     </CardComponent>
   );
