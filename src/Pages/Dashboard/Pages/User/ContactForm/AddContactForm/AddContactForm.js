@@ -1,3 +1,5 @@
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Switch from '@mui/material/Switch';
 import TextField from '@mui/material/TextField';
 import { useContext, useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
@@ -27,7 +29,7 @@ const AddContactForm = () => {
         copyright_name: '',
         logo_url: '',
         trusted_ips: '',
-        ...(is_admin && { user_id: 0 })
+        ...(is_admin && { user_id: 0, support_ticket: false })
     });
     const [users, setUsers] = useState([]);
     const [ownerEmail, setOwnerEmail] = useState('');
@@ -253,6 +255,26 @@ const AddContactForm = () => {
                         </Row>
                     )
                 }
+                { is_admin && (
+                    <Row style={{ margin: "30px 0px" }}>
+                        <Col>
+                            <Row style={{ display: "flex", alignItems: "center" }}>
+                                <Col md="4">
+                                    <h5 className="labelName" style={{color: colors.title[_mode]}}>
+                                        <Translate content="dashboard.contactForm.inputs.support_ticket.title" />
+                                    </h5>
+                                </Col>
+                                <Col md="6">
+                                    <FormControlLabel
+                                        control={<Switch id="cf_support_ticket" checked={!!form.support_ticket} onChange={e => setForm(prev => ({ ...prev, support_ticket: e.target.checked }))} />}
+                                        label={context.counterpart('dashboard.contactForm.inputs.support_ticket.help')}
+                                        sx={{ color: colors.title[_mode] }}
+                                    />
+                                </Col>
+                            </Row>
+                        </Col>
+                    </Row>
+                )}
                 <Row className="mt-4">
                     <Col className="d-flex justify-content-center">
                         <LoadingButton

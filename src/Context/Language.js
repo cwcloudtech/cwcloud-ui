@@ -2442,6 +2442,10 @@ export const englishLanguage = {
                 owner: {
                     title: "Owner",
                     placeholder: "Select an owner for this form"
+                },
+                support_ticket: {
+                    title: "Support ticket",
+                    help: "Also open a support ticket (and its GitLab issue) for each request, besides the email"
                 }
             }
         },
@@ -4998,6 +5002,10 @@ export const frenchLanguage = {
                 owner: {
                     title: "Propriétaire",
                     placeholder: "Sélectionnez un propriétaire pour ce formulaire",
+                },
+                support_ticket: {
+                    title: "Ticket de support",
+                    help: "Ouvrir aussi un ticket de support (et son issue GitLab) pour chaque demande, en plus de l'e-mail"
                 }
             }
         },
