@@ -1622,6 +1622,9 @@ export const englishLanguage = {
                 message_deleted: "This message has been deleted",
             },
             attachedFiles: "Attached files",
+            download: "Download",
+            loadingPreview: "Loading the preview...",
+            enlarge: "Click to enlarge",
         },
         adminRegistriesPage: {
             title: "Registries",
@@ -4194,6 +4197,9 @@ export const frenchLanguage = {
                 message_deleted: "Ce message a été supprimé",
             },
             attachedFiles: "Fichiers attachés",
+            download: "Télécharger",
+            loadingPreview: "Chargement de l'aperçu...",
+            enlarge: "Cliquer pour agrandir",
         },
         adminRegistriesPage: {
             title: "OCI registries",

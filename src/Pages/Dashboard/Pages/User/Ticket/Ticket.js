@@ -14,6 +14,7 @@ import formateDate from '../../../../../utils/FormateDate';
 import { isBlank, sortObjectsByDate } from '../../../../../utils/common';
 import { BarLoader } from 'react-spinners';
 import TicketDescription from '../../../../../Components/TicketReply/TicketDescription';
+import TicketAttachmentMessage from '../../../../../Components/TicketReply/TicketAttachmentMessage';
 import DeleteModal from '../../../../../Components/Modal/DeleteModal';
 import MarkdownEditor from '../../../../../Components/MarkdownEditor/MarkdownEditor';
 import Attachments from '../../../../../Components/Attachments';
@@ -135,6 +136,13 @@ function Ticket() {
             setLoadingDelete(false)
         })
     }
+    // The conversation: the replies and, at their upload date, the attached files
+    // (the ones attached before the date was recorded stay in the list below only)
+    const timeline = [
+        ...(replies || []).map(reply => ({ kind: 'reply', date: reply.creation_date, item: reply })),
+        ...(ticket?.attachments || []).filter(attachment => !isBlank(attachment.created_at)).map(attachment => ({ kind: 'attachment', date: attachment.created_at, item: attachment }))
+    ].sort((a, b) => new Date(a.date) - new Date(b.date))
+    const undatedAttachments = (ticket?.attachments || []).filter(attachment => isBlank(attachment.created_at))
     const findSeverity = (severity) => {
         return context.counterpart(`dashboard.support.severity.${severity}`)
     }
@@ -182,9 +190,10 @@ function Ticket() {
             <hr style={{ width: '100%', border: 'none', borderTop: `1px solid ${colors.border[_mode]}`, opacity: 1 }} />
             <Row style={{ marginTop: '30px', marginBottom: '30px' }}>
                 <Col>
-                    {replies?.map(reply => (
-                        <TicketReply ticket_id={ticket.id} key={reply.id} reply={reply} />
-                    ))}
+                    {timeline.map(entry => entry.kind === 'reply'
+                        ? <TicketReply ticket_id={ticket.id} key={`reply-${entry.item.id}`} reply={entry.item} />
+                        : <TicketAttachmentMessage key={`attachment-${entry.item.id}`} ticket_id={ticket.id} attachment={entry.item} is_admin={is_admin} downloadFile={downloadFile} preDeleteFile={preDeleteFile} />
+                    )}
                     {
                         loadingReply &&
                             <div style={{display: "flex", justifyContent: "center", alignItems: "center", paddingTop: "20px"}}>
@@ -199,7 +208,7 @@ function Ticket() {
                     }
                 </Col>
             </Row>
-            {ticket.attachments && ticket.attachments.length > 0 && (
+            {undatedAttachments.length > 0 && (
                 <Row className="pt-1">
                     <Col className='pt-2' md="12">
                         <h3 style={{ fontSize: '18px', fontWeight: '400', color: colors.title[_mode] }}>
@@ -208,7 +217,7 @@ function Ticket() {
                     </Col>
                     <Col>
                         <Attachments
-                            ticket={ticket} 
+                            ticket={{ ...ticket, attachments: undatedAttachments }} 
                             is_admin={is_admin} 
                             downloadFile={downloadFile} 
                             preDeleteFile={preDeleteFile} 
