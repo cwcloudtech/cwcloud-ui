@@ -25,6 +25,16 @@ import counterpart from 'counterpart';
 import CustomLinkIcon from '../../../../../Components/CustomIcon/CustomLinkIcon';
 import { isNotEmpty } from '../../../../../utils/common';
 
+// The tab of a ticket, like cwc-chat-mobile: "closed", "waiting" (awaiting the
+// customer) or "opened" (awaiting the support team: any other status)
+const ticketTabOf = (ticket) => {
+    if (ticket.status === "closed")
+        return "closed"
+    if (ticket.status === "await customer")
+        return "waiting"
+    return "opened"
+}
+
 function ManageSupport() {
     const context = useContext(GlobalContext);
     const _mode = context.mode;
@@ -38,7 +48,8 @@ function ManageSupport() {
     const [selectedTicket, setSelectedTicket] = useState(null)
     const [multiSelection, setMultiSelection] = useState(false)
     const [loadingDelete, setLoadingDelete] = useState(false)
-    const [closedTickets, setClosedTickets] = useState(false)
+    // opened: awaiting the support team, waiting: awaiting the customer, closed
+    const [ticketTab, setTicketTab] = useState('opened')
     const [loadingSubmit, setLoadingSubmit] = useState(false)
     const [loading, setLoading] = useState(false)
     const [showAddTicketModal, setShowAddTicketModal] = useState(false)
@@ -99,12 +110,8 @@ function ManageSupport() {
     useEffect(() => {
         if (!tickets)
             return
-        if (closedTickets) {
-            setFilteredTickets(tickets.filter((ticket) => ticket.status === "closed"))
-        } else {
-            setFilteredTickets(tickets.filter((ticket) => ticket.status !== "closed"))
-        }
-    }, [tickets, closedTickets])
+        setFilteredTickets(tickets.filter((ticket) => ticketTabOf(ticket) === ticketTab))
+    }, [tickets, ticketTab])
 
     const columns = [
         { field: 'id', headerName: context.counterpart("dashboard.support.table.id"), width: 100, renderCell: (params) => <Link to={is_admin ? `/admin/support/${params.row.id}` : `/support/${params.row.id}` }>{`Ticket #${params.row.id}`}</Link> },
@@ -283,19 +290,14 @@ function ManageSupport() {
     }
     const filtreTickets = (e) => {
         const searchQuery = e.target.value
+        const tabTickets = tickets.filter((ticket) => ticketTabOf(ticket) === ticketTab)
         if (searchQuery === "") {
-            var currentTickets = 
-                closedTickets
-                ? tickets.filter((ticket) => ticket.status === "closed") 
-                : tickets.filter((ticket) => ticket.status !== "closed")
-            setFilteredTickets(currentTickets)
+            setFilteredTickets(tabTickets)
             return
-        } else {
-            const filtered = filteredTickets.filter((ticket) => {
-                return ticket.subject.toLowerCase().includes(searchQuery.toLowerCase())
-            })
-            setFilteredTickets(filtered)
         }
+        setFilteredTickets(tabTickets.filter((ticket) => {
+            return ticket.subject.toLowerCase().includes(searchQuery.toLowerCase())
+        }))
     }
     return (
         <Container fluid style={{ padding: "0px 20px 20px 20px" }} >
@@ -322,20 +324,17 @@ function ManageSupport() {
                 <Col>
                     <div style={{width: "fit-content"}}>
                         <div className="toggleContainer" style={{ backgroundColor: colors.secondBackground[_mode], border: "1px solid "+colors.border[_mode], color: colors.mainText[_mode] }}>
-                            <div
-                                className={!closedTickets? "activeToggleItemContainer": "toggleItemContainer"}
-                                onClick={() => setClosedTickets(false)}>
-                                <h5 className="toggleItemText">
-                                    <Translate content="dashboard.support.openedTickets" />
-                                </h5>
-                            </div>
-                            <div
-                                className={closedTickets? "activeToggleItemContainer": "toggleItemContainer"}
-                                onClick={() => setClosedTickets(true)}>
-                                <h5 className="toggleItemText">
-                                    <Translate content="dashboard.support.closedTickets" />
-                                </h5>
-                            </div>
+                            {['opened', 'waiting', 'closed'].map(tab => (
+                                <div
+                                    key={tab}
+                                    data-testid={`ticket-tab-${tab}`}
+                                    className={ticketTab === tab ? "activeToggleItemContainer" : "toggleItemContainer"}
+                                    onClick={() => setTicketTab(tab)}>
+                                    <h5 className="toggleItemText">
+                                        <Translate content={`dashboard.support.${tab}Tickets`} /> ({(tickets || []).filter((ticket) => ticketTabOf(ticket) === tab).length})
+                                    </h5>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </Col>
