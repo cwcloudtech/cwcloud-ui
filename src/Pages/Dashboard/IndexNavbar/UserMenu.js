@@ -74,9 +74,9 @@ const UserMenu = ({ onLogout, backendVersion, frontendVersion }) => {
           <DropdownDivider />
           {(frontendVersion || (context.user.is_admin && backendVersion)) && (
             <DropdownText className={styles.versionLabelWrap}>
-              {frontendVersion && <span className={styles.versionBadge}>v{frontendVersion}</span>}
+              {frontendVersion && <span className={styles.versionBadge}>{frontendVersion}</span>}
               {context.user.is_admin && backendVersion && (
-                <span className={`${styles.versionBadge} ${styles.versionBadgeApi}`}>API v{backendVersion}</span>
+                <span className={`${styles.versionBadge} ${styles.versionBadgeApi}`}>API {backendVersion}</span>
               )}
             </DropdownText>
           )}
