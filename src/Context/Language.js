@@ -9,6 +9,7 @@
 // inputs error 1100
 export const englishLanguage = {
     error_codes: {
+        "reset_link_invalid": "This reset link is invalid or has expired: ask for a new one",
         "confirmation_link_expired": "This confirmation link has expired: ask for a new one below",
         "ip_banned": "Your IP address has been banned",
         "ip_ban_admin": "This IP address is used by an admin account: it can't be banned",
@@ -2598,6 +2599,7 @@ export const englishLanguage = {
 
 export const frenchLanguage = {
     error_codes: {
+        "reset_link_invalid": "Ce lien de réinitialisation est invalide ou a expiré : demandez-en un nouveau",
         "confirmation_link_expired": "Ce lien de confirmation a expiré : demandez-en un nouveau ci-dessous",
         "ip_banned": "Votre adresse IP a été bannie",
         "ip_ban_admin": "Cette adresse IP est utilisée par un compte administrateur : elle ne peut pas être bannie",

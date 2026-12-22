@@ -18,6 +18,8 @@ const ResetPassword = (props) => {
     const [loading, setLoading] = useState(true)
     const [showPassword, setShowPassword] = useState(false)
     const [userEmail, setUserEmail] = useState(null)
+    // the url is cleaned once the link is verified, the token is still needed to save
+    const [resetToken, setResetToken] = useState(null)
     const [userNewCredentials, setUserNewCredentials] = useState({})
     const [loadingRequest, setLoadingRequest] = useState(false)
     const navigate = useNavigate();
@@ -34,6 +36,7 @@ const ResetPassword = (props) => {
                 .then(res => {
                     setLoading(false)
                     setUserEmail(res.data.email)
+                    setResetToken(token)
                     navigate('/reset-password/reset')
                 })
                 .catch(err => {
@@ -53,7 +56,7 @@ const ResetPassword = (props) => {
         const { password, repassword } = userNewCredentials
         if (password === repassword) {
             setLoadingRequest(true)
-            axios.post('/user/reset-password', { email: userEmail, password })
+            axios.post('/user/reset-password', { email: userEmail, password, token: resetToken })
                 .then(res => {
                     setLoadingRequest(false)
                     toast.success(context.counterpart('password.reset.successMessage'))
@@ -61,7 +64,11 @@ const ResetPassword = (props) => {
                 })
                 .catch(err => {
                     setLoadingRequest(false)
-                    if (err.response.status === 400) {
+                    if (err.response?.data?.i18n_code === 'reset_link_invalid') {
+                        // the message is already shown by the axios interceptor
+                        navigate('/forget-password')
+                    }
+                    else if (err.response?.status === 400) {
                         toast.error(context.counterpart('password.reset.errorMessage'))
                     }
                 })
