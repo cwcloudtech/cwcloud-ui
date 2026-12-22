@@ -91,7 +91,7 @@ function BucketOverview() {
             setLoadingTransfer(false)
             navigate('/buckets')
 
-        }).catchfetchUsers(err => {
+        }).catch(err => {
 
             setShowTransferModal(false)
             setLoadingTransfer(false)
@@ -122,8 +122,9 @@ function BucketOverview() {
                 setBucket(res.data)
                 setloading(false)
             }).catch(err => {
-                setloading(false)
+                //? deleted, or not reachable: there's nothing to show
                 clearInterval(fetchBucketInterval.current)
+                navigate(nextPath)
             })
     }
 
@@ -436,7 +437,7 @@ function BucketOverview() {
                             <Row style={{ marginLeft: "15px", marginRight: "15px" }}>
                                 <Col xs="12" md="4" className="row">
                                     <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Owner:</h5>
-                                    {!loading ?
+                                    {!loading ? bucket.user &&
                                         <Link to={`/user/${bucket.user.id}`} className="colInlineValue">
                                             {`${bucket.user?.email}`}
                                         </Link>

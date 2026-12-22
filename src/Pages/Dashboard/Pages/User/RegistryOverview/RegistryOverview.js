@@ -110,8 +110,9 @@ function RegistryOverview() {
                 setRegistry(res.data)
                 setloading(false)
             }).catch(err => {
-                setloading(false)
+                //? deleted, or not reachable: there's nothing to show
                 clearInterval(fetchRegistryInterval.current)
+                navigate(nextPath)
             })
     }
 
@@ -441,7 +442,7 @@ function RegistryOverview() {
                             <Row style={{ marginLeft: "15px", marginRight: "15px" }}>
                                 <Col xs="12" md="4" className="row">
                                     <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Owner:</h5>
-                                    {!loading ?
+                                    {!loading ? registry.user &&
                                         <Link to={`/user/${registry.user.id}`} className="colInlineValue">
                                             {`${registry.user?.email}`}
                                         </Link>

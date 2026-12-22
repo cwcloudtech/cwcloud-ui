@@ -367,7 +367,7 @@ function K8sAppOverview() {
                 className={classes.colInlineValue}
                 style={{ color: colors.smallTitle[_mode] }}
               >
-                {!loading ? (
+                {!loading ? deployedApp.project && (
                   <Link to={`/project/${deployedApp.project.id}`}>
                     {deployedApp.project.name}
                   </Link>

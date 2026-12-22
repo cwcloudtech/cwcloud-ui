@@ -148,22 +148,24 @@ function InstanceOverview() {
     }
 
     const fetchInstance = () => {
+        const { selectedProvider, region } = context
         var api_url = is_admin
             ? `/admin/instance/${instanceId}`
-            : `/instance/${context.selectedProvider.name}/${context.region.name}/${instanceId}`
+            : `/instance/${selectedProvider.name}/${region.name}/${instanceId}`
         axios.get(api_url)
-            .then(res => {
-                axios.get(`/provider/${context.selectedProvider.name}/instance/${context.region.name}/${res.data.zone}/config`)
-                    .then(configs => {
-                        const infos = configs.data.instances.filter(el => el.type === res.data.type)
-                        setinstanceInfo(infos[0])
-                        setInstance(res.data)
-                        setIsInstanceStarting(res.data.status === 'starting')
-                        setloading(false)
-                    })
-            }).catch(err => {
+            .then(async res => {
+                //? the page is still useful without the details of the instance type
+                const infos = await axios.get(`/provider/${selectedProvider.name}/instance/${region.name}/${res.data.zone}/config`)
+                    .then(configs => configs.data.instances.find(el => el.type === res.data.type))
+                    .catch(() => undefined)
+                setinstanceInfo(infos || {})
+                setInstance(res.data)
+                setIsInstanceStarting(res.data.status === 'starting')
                 setloading(false)
+            }).catch(err => {
+                //? deleted, or not reachable: there's nothing to show
                 clearInterval(fetchInstanceInterval.current)
+                navigate(nextPath)
             })
     }
 
@@ -424,7 +426,7 @@ function InstanceOverview() {
                                 </Col>
                                 <Col className="colinline pt-2" xs="auto" md="auto">
                                     <h6 className="colInlineValueSpec" style={{color: colors.smallTitle[_mode]}}>{instance.gitlab_project_url}</h6>
-                                    {!loading ? <Link to={is_admin ? `/admin/project/${instance.project.id}` : `/project/${instance.project.id}` }>
+                                    {!loading ? instance.project?.id && <Link to={is_admin ? `/admin/project/${instance.project.id}` : `/project/${instance.project.id}` }>
                                         {instance.project.name}
                                     </Link>
                                         :
