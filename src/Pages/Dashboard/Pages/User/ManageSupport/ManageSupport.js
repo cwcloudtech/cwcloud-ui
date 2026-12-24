@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect } from 'react';
+import React, { useContext, useState, useEffect, useRef } from 'react';
 import axios from '../../../../../utils/axios';
 import GlobalContext from '../../../../../Context/GlobalContext';
 import colors from '../../../../../Context/Colors';
@@ -57,6 +57,7 @@ function ManageSupport() {
     const [environments, setEnvironments] = useState([])
     const [users, setUsers] = useState([])
     const [queryParam, setQueryParam] = useState("")
+    const openingIssue = useRef(false)
 
     const fetchData = async () => {
         context.setIsGlobal(true)
@@ -94,12 +95,27 @@ function ManageSupport() {
     }
 
     //? Currently this function is only dedicated for CWCloud PPD and Prod platforms
-    const checkTicketOnGitlab = (gitlab_issue_id) => {
-        const gitlab_url = process.env.REACT_APP_APIURL ? "https://gitlab.comwork.io" : "https://gitlab.com"
-        if (gitlab_url.includes("comwork")) {
-            const ticket_url = `${gitlab_url}/comwork/infrastructure/cwcloud-ui/-/issues/${gitlab_issue_id}`
-            window.open(ticket_url, "_blank")
-        }
+    // The API answers the page of the issue, after creating it again if it doesn't exist anymore
+    const checkTicketOnGitlab = (ticketId) => {
+        if (openingIssue.current)
+            return
+        openingIssue.current = true
+        // opened before the answer: the browsers block the tabs which don't come from a click
+        const tab = window.open("", "_blank")
+        axios.post(`/admin/support/${ticketId}/issue`)
+            .then(res => {
+                const { url, gitlab_issue_id, created } = res.data
+                if (created) {
+                    setTickets(list => list.map(t => t.id === ticketId ? { ...t, gitlab_issue_id } : t))
+                    toast.success(context.counterpart("dashboard.support.issueCreated"))
+                }
+                if (tab) {
+                    tab.opener = null
+                    tab.location.href = url
+                }
+            })
+            .catch(() => tab?.close())
+            .finally(() => { openingIssue.current = false })
     }
 
     useEffect(() => {
@@ -168,7 +184,7 @@ function ManageSupport() {
                 };
                 const onNavigate = (e) => {
                     e.stopPropagation();
-                    checkTicketOnGitlab(params.row.gitlab_issue_id)
+                    checkTicketOnGitlab(params.row.id)
                 }
                 const showGitlabLink = is_admin && (process.env.REACT_APP_APIURL?.includes("cwcloud.tech") || process.env.REACT_APP_APIURL?.includes("cwcloud.tn"))
                 return (
