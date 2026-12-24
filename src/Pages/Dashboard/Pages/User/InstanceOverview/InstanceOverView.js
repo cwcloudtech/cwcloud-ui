@@ -20,6 +20,8 @@ import PowerSettingsNewOutlinedIcon from '@mui/icons-material/PowerSettingsNewOu
 import RestartAltOutlinedIcon from '@mui/icons-material/RestartAltOutlined';
 import OpenInBrowserOutlinedIcon from '@mui/icons-material/OpenInBrowserOutlined';
 import ProtectionModal from '../../../../../Components/Modal/ActionModals/ProtectionModal';
+import UpgradeOfferModal from '../../../../../Components/Modal/InputModals/UpgradeOfferModal';
+import LoadingButton from '../../../../../Components/LoadingButton/LoadingButton';
 import counterpart from 'counterpart';
 import CustomCopyIcon from '../../../../../Components/CustomIcon/CustomCopyIcon';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
@@ -41,6 +43,7 @@ function InstanceOverview() {
     const [showConfirmRebootModal, setshowConfirmRebootModal] = useState(false)
     const [showProtectionModal, setShowProtectionModal] = useState(false)
     const [protectionAction, setProtectionAction] = useState('')
+    const [showUpgradeOfferModal, setShowUpgradeOfferModal] = useState(false)
     const [instanceInfo, setinstanceInfo] = useState([])
     const fetchInstanceInterval = useRef(null)
     const [isInstanceStarting, setIsInstanceStarting] = useState(false)
@@ -169,6 +172,18 @@ function InstanceOverview() {
             })
     }
 
+    const onUpgradeOfferHandler = (type) => {
+        setloadingRequest(true)
+        axios.patch(`/admin/instance/${instance.id}/type`, { type }).then(() => {
+            toast.success(context.counterpart('dashboard.instanceOverview.message.successUpdate'))
+            setShowUpgradeOfferModal(false)
+            setloadingRequest(false)
+            fetchInstance()
+        }).catch(() => {
+            setloadingRequest(false)
+        })
+    }
+
     const onUpdateInstanceProtectionHandler = () => {
         var is_protected = protectionAction === 'protect' ? true : false
         const payload = {
@@ -213,6 +228,7 @@ function InstanceOverview() {
             <RebootModal isOpen={showConfirmRebootModal} toggle={() => setshowConfirmRebootModal(!showConfirmRebootModal)} onReboot={onRebootHandler} name={instance.name} loading={loadingRequest} />
             <DeleteModal resourceName="instance" isOpen={showConfirmDeleteModal} toggle={() => setShowConfirmDeleteModal(!showConfirmDeleteModal)} onDelete={onDeleteHandler} name={instance.name} loading={loadingRequest} />
             <ProtectionModal isOpen={showProtectionModal} toggle={() => setShowProtectionModal(!showProtectionModal)} onUpdateInstanceProtection={onUpdateInstanceProtectionHandler} name={instance.name} loading={loadingRequest} action={protectionAction} />
+            <UpgradeOfferModal isOpen={showUpgradeOfferModal} toggle={() => setShowUpgradeOfferModal(!showUpgradeOfferModal)} instance={instance} onSave={onUpgradeOfferHandler} loading={loadingRequest} />
             <div className="goBack">
                 <NavLink to={nextPath} className="link" style={{color: colors.blue[_mode]}}>
                     <i className="fa-solid fa-arrow-left iconStyle" style={{color: colors.blue[_mode]}}></i>
@@ -247,6 +263,12 @@ function InstanceOverview() {
                     </Col>
                     {!loading && 
                          <Col style={{ paddingRight: "30px"}} className="colElement">
+                            {
+                                context.user.is_admin &&
+                                    <LoadingButton icon="fa-solid fa-arrow-up-right-dots" className="cw-toolbar-button" style={{ marginRight: "15px" }} onClick={() => setShowUpgradeOfferModal(true)}>
+                                        <Translate content="dashboard.instanceOverview.buttons.upgradeOffer" />
+                                    </LoadingButton>
+                            }
                             {
                                 instance.is_protected
                                     ?

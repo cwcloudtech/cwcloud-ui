@@ -30,6 +30,7 @@ export const englishLanguage = {
         "instance_updated": "Instance successfully updated",
         "instance_deleted": "Instance successfully deleted",
         "instance_type_not_exist": "Instance type does not exist",
+        "instance_type_not_available": "This instance type isn't available in the zone of the instance",
         "action_not_exist": "Action does not exist",
         "instance_stopped": "Instance already stopped",
         "can_not_stop_instance_while_reboot": "You can't stop the Instance while rebooting",
@@ -1503,7 +1504,17 @@ export const englishLanguage = {
                 powerOff: "Power off instance",
                 successRefresh: "Instance state successfully refreshed",
                 protect: "Protect instance",
-                unprotect: "Unprotect instance"
+                unprotect: "Unprotect instance",
+                upgradeOffer: "Upgrade offer"
+            },
+            upgradeOffer: {
+                title: "Upgrade offer",
+                current: "Current type:",
+                newType: "New type",
+                loading: "Loading...",
+                noType: "No type available",
+                databaseOnly: "Only the type recorded in CWCloud is changed: the server itself isn't resized at the provider.",
+                save: "Save"
             },
             message: {
                 successDelete: "Instance successfully deleted",
@@ -2620,6 +2631,7 @@ export const frenchLanguage = {
         "instance_updated": "Instance mise à jour avec succès",
         "instance_deleted": "Instance supprimée avec succès",
         "instance_type_not_exist": "Le type d'instance n'existe pas",
+        "instance_type_not_available": "Ce type d'instance n'est pas disponible dans la zone de l'instance",
         "action_not_exist": "L'action n'existe pas",
         "instance_stopped": "Instance déjà arrêtée",
         "can_not_stop_instance_while_reboot": "Vous ne pouvez pas arrêter l'instance lors du redémarrage",
@@ -4082,6 +4094,16 @@ export const frenchLanguage = {
                 powerOff: "Éteindre l'instance",
                 protect: "Protéger l'instance",
                 unprotect: "Déprotéger l'instance",
+                upgradeOffer: "Changer d'offre"
+            },
+            upgradeOffer: {
+                title: "Changer d'offre",
+                current: "Type actuel :",
+                newType: "Nouveau type",
+                loading: "Chargement...",
+                noType: "Aucun type disponible",
+                databaseOnly: "Seul le type enregistré dans CWCloud est modifié : le serveur lui-même n'est pas redimensionné chez le fournisseur.",
+                save: "Enregistrer"
             },
             message: {
                 successDelete: "Instance supprimée avec succès",
