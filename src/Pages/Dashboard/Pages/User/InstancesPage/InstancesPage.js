@@ -10,6 +10,8 @@ import axios from "../../../../../utils/axios";
 import { isBlank } from "../../../../../utils/common";
 import GlobalContext from "../../../../../Context/GlobalContext";
 import Tooltip from "@mui/material/Tooltip";
+import IconButton from "@mui/material/IconButton";
+import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import Fade from "@mui/material/Fade";
 import Translate from "../../../../../Components/Translate/Translate";
 import DeleteModal from "../../../../../Components/Modal/DeleteModal";
@@ -24,6 +26,7 @@ import CustomRerunIcon from "../../../../../Components/CustomIcon/CustomRerunIco
 import CustomDeleteIcon from "../../../../../Components/CustomIcon/CustomDeleteIcon";
 import RebootModal from "../../../../../Components/Modal/ActionModals/RebootModal";
 import PowerModal from "../../../../../Components/Modal/ActionModals/PowerModal";
+import ForceActiveModal from "../../../../../Components/Modal/ActionModals/ForceActiveModal";
 
 function InstancesPage(props) {
   const location = useLocation();
@@ -40,6 +43,8 @@ function InstancesPage(props) {
   const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
   const [showConfirmRebootModal, setshowConfirmRebootModal] = useState(false);
   const [showConfirmPowerModal, setshowConfirmPowerModal] = useState(false);
+  const [showForceActiveModal, setShowForceActiveModal] = useState(false);
+  const [forcingActive, setForcingActive] = useState(false);
   const [selectedDeletionItems, setSelectedDeletionItems] = useState([]);
   const navigate = useNavigate();
   const columns = [
@@ -76,7 +81,28 @@ function InstancesPage(props) {
     {
       field: "status",
       headerName: counterpart("dashboard.instancesPage.table.status"),
-      width: 100,
+      width: 130,
+      renderCell: (params) => (
+        <div style={{ display: "flex", alignItems: "center" }}>
+          {params.row.status}
+          {user?.is_admin && params.row.status === "starting" && (
+            <Tooltip title={counterpart("dashboard.instancesPage.forceActive.title")} placement="bottom">
+              <IconButton
+                size="small"
+                color="success"
+                aria-label={counterpart("dashboard.instancesPage.forceActive.title")}
+                style={{ marginLeft: "5px" }}
+                onClick={() => {
+                  setSelectedInstance(params.row);
+                  setShowForceActiveModal(true);
+                }}
+              >
+                <CheckCircleOutlinedIcon fontSize="small" />
+              </IconButton>
+            </Tooltip>
+          )}
+        </div>
+      ),
     },
     {
       field: "created_at",
@@ -275,7 +301,7 @@ function InstancesPage(props) {
         );
         const newInstanceStatus =
           updatedStatus === "poweroff" ? "poweredoff" : "active";
-        updateInstanceStatus(newInstanceStatus);
+        updateInstanceStatus(selectedInstance.id, newInstanceStatus);
         setshowConfirmPowerModal(false);
         setLoading(false);
       })
@@ -287,12 +313,33 @@ function InstancesPage(props) {
   };
 
   const updateInstanceStatus = (instanceId, newStatus) => {
-    const instanceIndex = instances.findIndex(
-      (instance) => instance.id === instanceId
-    );
-    const _instances = [...instances];
-    _instances[instanceIndex].status = newStatus;
-    setInstances(_instances);
+    const update = (list) =>
+      list.map((instance) =>
+        instance.id === instanceId ? { ...instance, status: newStatus } : instance
+      );
+    setInstances(update);
+    setFiltredInstances(update);
+  };
+
+  const onForceActiveHandler = () => {
+    setForcingActive(true);
+    axios
+      .post(`/admin/instance/${selectedInstance.id}/activate`)
+      .then(() => {
+        updateInstanceStatus(selectedInstance.id, "active");
+        toast.success(
+          counterpart("dashboard.instanceOverview.message.successUpdate")
+        );
+      })
+      .catch((err) => {
+        // it isn't starting anymore: the table shows its real status
+        fetchInstances();
+        console.error(err);
+      })
+      .finally(() => {
+        setForcingActive(false);
+        setShowForceActiveModal(false);
+      });
   };
 
   const deleteInstance = (instanceId) => {
@@ -324,6 +371,13 @@ function InstancesPage(props) {
         name={selectedInstance ? selectedInstance.name : "undef"}
         loading={loading}
         status={selectedInstance ? selectedInstance.status : "undef"}
+      />
+      <ForceActiveModal
+        isOpen={showForceActiveModal}
+        toggle={() => setShowForceActiveModal(!showForceActiveModal)}
+        onConfirm={onForceActiveHandler}
+        name={selectedInstance?.name}
+        loading={forcingActive}
       />
       <DeleteModal
         resourceName={"instance"}

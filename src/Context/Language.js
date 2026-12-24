@@ -39,6 +39,7 @@ export const englishLanguage = {
         "instance_running": "Instance already running",
         "can_not_start_instance_while_reboot": "You can't start the Instance while rebooting",
         "instance_starting": "Instance already starting",
+        "instance_not_starting": "The instance isn't starting anymore",
         "can_not_start_instance_while_stop": "You can't start the Instance while stopping",
         "instance_rebooting": "Instance already rebooting",
         "can_not_reboot_instance_while_start": "You can't reboot the Instance while starting",
@@ -1704,6 +1705,12 @@ export const englishLanguage = {
                 created: "Created",
                 actions: "Actions"
             },
+            forceActive: {
+                title: "Force the active status",
+                message: "Do you want to force the active status of the instance",
+                databaseOnly: "Only the status in the database changes: the server isn't checked. The instance is then considered as running.",
+                button: "Force active"
+            },
             message: {
                 successMultiDelete: "Instances successfully deleted"
             }
@@ -2643,6 +2650,7 @@ export const frenchLanguage = {
         "instance_running": "Instance déjà en cours d'exécution",
         "can_not_start_instance_while_reboot": "Vous ne pouvez pas démarrer l'instance lors du redémarrage",
         "instance_starting": "Instance déjà en cours de démarrage",
+        "instance_not_starting": "L'instance n'est plus en cours de démarrage",
         "can_not_start_instance_while_stop": "Vous ne pouvez pas démarrer l'instance pendant l'arrêt",
         "can_not_reboot_instance_while_stop": "Vous ne pouvez pas redémarrer l'instance lorsqu'elle est arrêtée",
         "can_not_reboot_protected_instance": "Vous ne pouvez pas redémarrer une instance protégée",
@@ -4294,6 +4302,12 @@ export const frenchLanguage = {
                 status: "État",
                 created: "Créé",
                 actions: "Actions"
+            },
+            forceActive: {
+                title: "Forcer le statut actif",
+                message: "Voulez-vous forcer le statut actif de l'instance",
+                databaseOnly: "Seul le statut en base change : le serveur n'est pas vérifié. L'instance est ensuite considérée comme démarrée.",
+                button: "Forcer en actif"
             },
             message: {
                 successMultiDelete: "Instances supprimées avec succès"
