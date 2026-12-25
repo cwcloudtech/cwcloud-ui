@@ -57,6 +57,7 @@ export const englishLanguage = {
         "instance_running_with_playbook": "Instance already running with this playbook",
         "project_not_found": "Project not found",
         "project_already_exists_gitlab": "Project already exists in Gitlab",
+        "scion_not_supported": "This git host doesn't support the scion repositories: it has to be a gitness",
         "project_not_found_with_gitlab": "Project not found in Gitlab",
         "creation_project_error_with_gitlab": "Error when creating project in Gitlab",
         "gitlab_token_expired": "The gitlab token seems expired",
@@ -1413,6 +1414,10 @@ export const englishLanguage = {
                     title: "Chose your own Gitlab workspace",
                     subtitle: "By opening this section you can customize where you want your project to be created"
                 },
+                repositoryType: {
+                    title: "Choose the type of the repository",
+                    subtitle: "Git, or scion: a source control made for AI agents, which needs a gitness host. The instances and the deployments work with both."
+                },
                 gitlabHost: {
                     title: "Gitlab host",
                     subtitle: "The host of the gitlab server (this must be a URL)",
@@ -2668,6 +2673,7 @@ export const frenchLanguage = {
         "instance_running_with_playbook": "Instance déjà en cours d'exécution avec ce playbook",
         "project_not_found": "Projet introuvable",
         "project_already_exists_gitlab": "Le projet existe déjà dans gitlab",
+        "scion_not_supported": "Cet hôte git ne prend pas en charge les dépôts scion : il faut un gitness",
         "project_not_found_with_gitlab": "Projet introuvable dans gitlab",
         "creation_project_error_with_gitlab": "Erreur lors de la création du projet dans gitlab",
         "gitlab_token_expired": "Le token gitlab semble expiré",
@@ -4012,6 +4018,10 @@ export const frenchLanguage = {
                     bouton: "Afficher les options",
                     title: "Choisissez votre propre espace de travail Gitlab",
                     subtitle: "En ouvrant cette section, vous pouvez personnaliser l'endroit où vous souhaitez que votre projet soit créé"
+                },
+                repositoryType: {
+                    title: "Choisissez le type du dépôt",
+                    subtitle: "Git, ou scion : une gestion de sources faite pour les agents IA, qui demande un hôte gitness. Les instances et les déploiements fonctionnent avec les deux."
                 },
                 gitlabHost: {
                     title: "Hébergeur Gitlab",

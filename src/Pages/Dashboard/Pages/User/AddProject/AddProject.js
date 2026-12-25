@@ -129,6 +129,26 @@ function AddProject(props) {
                             </FormText>
                         </Box>
                     </CardComponent>
+                    <CardComponent
+                        containerStyles={props.containerStyles}
+                        title={context.counterpart('dashboard.addProject.inputs.repositoryType.title')}
+                        >
+                        <Box style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                        }}>
+                            <Box>
+                                <SimpleDropdown
+                                    items={["git", "scion"]}
+                                    selectedItem={project.repository_type || "git"}
+                                    onChange={(e) => setProject({ ...project, repository_type: e.target.value === "git" ? undefined : e.target.value })}
+                                />
+                            </Box>
+                            <FormText>
+                                <Translate content="dashboard.addProject.inputs.repositoryType.subtitle" />
+                            </FormText>
+                        </Box>
+                    </CardComponent>
                     {
                         is_admin && (
                             <CardComponent
