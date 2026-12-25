@@ -6,7 +6,7 @@ You'll find more documentation on https://www.cwcloud.tech, for both editions: e
 
 ## Git mirrors
 
-* Main mirror: https://gitlab.cwcloud.tech/oss/cwcloud/cwcloud-ui.git
+* Main mirror: https://gitness.cwcloud.tech/oss/cwcloud/cwcloud-ui.git
 * Github mirror: https://github.com/cwcloudtech/cwcloud-ui.git
 * Gitlab mirror: https://gitlab.com/cwcloudtech/cwcloud-ui.git
 
