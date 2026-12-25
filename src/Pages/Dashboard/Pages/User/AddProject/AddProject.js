@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { Col, Collapse, Form, FormFeedback, FormGroup, FormText, Input, Row } from "reactstrap";
+import { Col, Collapse, Form, FormFeedback, FormGroup, FormText, Input, Label, Row } from "reactstrap";
 import CardComponent from "../../../../../Components/Cards/CardComponent/CardComponent";
 // import classes from "./AddProject.module.css";
 import { Box, TextField } from "@mui/material";
@@ -15,6 +15,15 @@ import '../../../../../common.css';
 import axios from "../../../../../utils/axios";
 import SuggestionsAutoComplete from "../../../../../Components/SuggestionsAutoComplete/SuggestionsAutoComplete";
 
+const s3Fields = [
+    { name: "endpoint", placeholder: "https://s3.fr-par.scw.cloud" },
+    { name: "region", placeholder: "us-east-1" },
+    { name: "bucket", required: true },
+    { name: "folder" },
+    { name: "access_key", required: true },
+    { name: "secret_key", required: true, type: "password" },
+]
+
 function AddProject(props) {
     const context = useContext(GlobalContext);
     const _mode = context.mode;
@@ -28,6 +37,8 @@ function AddProject(props) {
     const [disabled, setdisabled] = useState(false)
     const [loading, setLoading] = useState(false)
     const [users, setUsers] = useState([])
+    const [storage, setStorage] = useState({ type: "inherited" })
+    const [missingStorage, setMissingStorage] = useState(false)
     const [isOpenOptions, setIsOpenOptions] = useState(false)
     const navigate = useNavigate()
 
@@ -52,11 +63,19 @@ function AddProject(props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
+    const isScion = project.repository_type === "scion"
+
     const addProjectHandler = () => {
+        const withBucket = isScion && storage.type === "s3"
+        if (withBucket && s3Fields.some(f => f.required && !storage[f.name]?.trim())) {
+            setMissingStorage(true)
+            return
+        }
+        const scion_storage = !isScion || storage.type === "inherited" ? undefined : withBucket ? storage : { type: storage.type }
         setLoading(true)
         setdisabled(!project?.name)
         var api_url = is_admin ? "/admin/project" : "/project"
-        axios.post(api_url, project)
+        axios.post(api_url, { ...project, scion_storage })
             .then(response => {
                 setLoading(false)
                 toast.success(context.counterpart('dashboard.addProject.message.successAdd'))
@@ -149,6 +168,52 @@ function AddProject(props) {
                             </FormText>
                         </Box>
                     </CardComponent>
+                    {
+                        isScion && (
+                            <CardComponent
+                                containerStyles={props.containerStyles}
+                                title={context.counterpart('dashboard.addProject.inputs.scionStorage.title')}
+                                subtitle={context.counterpart('dashboard.addProject.inputs.scionStorage.subtitle')}
+                                >
+                                <Form autoComplete="off" onSubmit={(e) => e.preventDefault()}>
+                                    {["inherited", "disk", "s3"].map(kind => (
+                                        <FormGroup check key={kind}>
+                                            <Input
+                                                type="radio"
+                                                name="scion-storage"
+                                                id={`scion-storage-${kind}`}
+                                                checked={storage.type === kind}
+                                                onChange={() => setStorage(s => ({ ...s, type: kind }))}
+                                            />
+                                            <Label check for={`scion-storage-${kind}`} style={{ color: colors.title[_mode] }}>
+                                                <Translate content={`dashboard.addProject.inputs.scionStorage.${kind}`} />
+                                            </Label>
+                                        </FormGroup>
+                                    ))}
+                                    {storage.type === "s3" && s3Fields.map(field => (
+                                        <FormGroup key={field.name} style={{ marginTop: "15px" }}>
+                                            <Label for={`scion-storage-${field.name}`}>
+                                                <Translate content={`dashboard.addProject.inputs.scionStorage.${field.name}`} />
+                                            </Label>
+                                            <Input
+                                                className="blackableInput"
+                                                id={`scion-storage-${field.name}`}
+                                                type={field.type || "text"}
+                                                autoComplete={field.type ? "new-password" : "off"}
+                                                placeholder={field.placeholder}
+                                                value={storage[field.name] || ""}
+                                                onChange={(e) => setStorage(s => ({ ...s, [field.name]: e.target.value }))}
+                                                invalid={missingStorage && field.required && !storage[field.name]?.trim()}
+                                            />
+                                            <FormFeedback>
+                                                <Translate content="common.message.thisFieldIsRequired" />
+                                            </FormFeedback>
+                                        </FormGroup>
+                                    ))}
+                                </Form>
+                            </CardComponent>
+                        )
+                    }
                     {
                         is_admin && (
                             <CardComponent

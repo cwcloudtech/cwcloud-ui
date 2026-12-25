@@ -58,6 +58,9 @@ export const englishLanguage = {
         "project_not_found": "Project not found",
         "project_already_exists_gitlab": "Project already exists in Gitlab",
         "scion_not_supported": "This git host doesn't support the scion repositories: it has to be a gitness",
+        "scion_storage_not_supported": "This git host can't choose the storage of a new scion repository: it needs gitness 1.10.2 or later",
+        "scion_storage_without_scion": "Only a scion repository has a storage to choose",
+        "scion_storage_refused": "The git host refused the storage of the repository: %(reason)s",
         "project_not_found_with_gitlab": "Project not found in Gitlab",
         "creation_project_error_with_gitlab": "Error when creating project in Gitlab",
         "gitlab_token_expired": "The gitlab token seems expired",
@@ -1418,6 +1421,19 @@ export const englishLanguage = {
                     title: "Choose the type of the repository",
                     subtitle: "Git, or scion: a source control made for AI agents, which needs a gitness host. The instances and the deployments work with both."
                 },
+                scionStorage: {
+                    title: "Choose where the repository is kept",
+                    subtitle: "The secret key is only sent to the gitness host, which encrypts it",
+                    inherited: "Inherited: the storage of the closest group which has chosen one, or else the disk of gitness",
+                    disk: "Disk of gitness",
+                    s3: "Object storage (S3): a bucket of AWS, Scaleway, OVHcloud, MinIO...",
+                    endpoint: "Endpoint (empty for AWS)",
+                    region: "Region",
+                    bucket: "Bucket (it must exist)",
+                    folder: "Folder in the bucket (optional)",
+                    access_key: "Access key",
+                    secret_key: "Secret key"
+                },
                 gitlabHost: {
                     title: "Gitlab host",
                     subtitle: "The host of the gitlab server (this must be a URL)",
@@ -2674,6 +2690,9 @@ export const frenchLanguage = {
         "project_not_found": "Projet introuvable",
         "project_already_exists_gitlab": "Le projet existe déjà dans gitlab",
         "scion_not_supported": "Cet hôte git ne prend pas en charge les dépôts scion : il faut un gitness",
+        "scion_storage_not_supported": "Cet hôte git ne permet pas de choisir le stockage d'un nouveau dépôt scion : il faut gitness 1.10.2 ou plus récent",
+        "scion_storage_without_scion": "Seul un dépôt scion a un stockage à choisir",
+        "scion_storage_refused": "L'hôte git a refusé le stockage du dépôt : %(reason)s",
         "project_not_found_with_gitlab": "Projet introuvable dans gitlab",
         "creation_project_error_with_gitlab": "Erreur lors de la création du projet dans gitlab",
         "gitlab_token_expired": "Le token gitlab semble expiré",
@@ -4022,6 +4041,19 @@ export const frenchLanguage = {
                 repositoryType: {
                     title: "Choisissez le type du dépôt",
                     subtitle: "Git, ou scion : une gestion de sources faite pour les agents IA, qui demande un hôte gitness. Les instances et les déploiements fonctionnent avec les deux."
+                },
+                scionStorage: {
+                    title: "Choisissez où le dépôt est stocké",
+                    subtitle: "La clé secrète n'est envoyée qu'à l'hôte gitness, qui la chiffre",
+                    inherited: "Hérité : le stockage du groupe le plus proche qui en a choisi un, sinon le disque de gitness",
+                    disk: "Disque de gitness",
+                    s3: "Stockage objet (S3) : un bucket AWS, Scaleway, OVHcloud, MinIO...",
+                    endpoint: "Endpoint (vide pour AWS)",
+                    region: "Région",
+                    bucket: "Bucket (il doit exister)",
+                    folder: "Dossier dans le bucket (optionnel)",
+                    access_key: "Clé d'accès",
+                    secret_key: "Clé secrète"
                 },
                 gitlabHost: {
                     title: "Hébergeur Gitlab",

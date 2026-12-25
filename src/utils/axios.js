@@ -33,7 +33,7 @@ const handleApiError = (error) => {
         redirect_home = error.response.status === 401 || blocked_account || (account_not_confirmed && !login_call)
 
         if (isNotBlank(i18n_code)) {
-            error_msg = counterpart(`error_codes.${i18n_code}`)
+            error_msg = counterpart(`error_codes.${i18n_code}`, { reason: error.response.data.error })
         }
 
         if (isNotBlank(cid) && !auth_failed && !blocked_account && !account_not_confirmed) {
