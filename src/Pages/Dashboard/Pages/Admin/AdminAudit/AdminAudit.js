@@ -119,10 +119,10 @@ function AdminAudit(props) {
 
   return (
     <CardComponent containerStyles={props.containerStyles} title={t("title")} subtitle={t("subtitle")}>
-      <Stack direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }} sx={{ paddingBottom: "10px", flexWrap: "wrap" }}>
-        <TextField size="small" sx={{ flex: 1, minWidth: 200 }} label={t("search")} placeholder={t("searchPlaceholder")} value={filters.search} onChange={setFilter("search")} />
-        <TextField size="small" sx={{ minWidth: 170 }} label={t("action")} placeholder="ip.ban, DELETE..." value={filters.action} onChange={setFilter("action")} />
-        <TextField size="small" sx={{ minWidth: 150 }} label={t("ip")} value={filters.ip} onChange={setFilter("ip")} />
+      <Stack direction={{ xs: "column", md: "row" }} spacing={2} useFlexGap flexWrap="wrap" alignItems={{ md: "center" }} sx={{ paddingBottom: "10px", "& .cw-toolbar-button": { marginLeft: "0 !important" } }}>
+        <TextField size="small" sx={{ flex: { md: "2 1 160px" } }} label={t("search")} placeholder={t("searchPlaceholder")} value={filters.search} onChange={setFilter("search")} />
+        <TextField size="small" sx={{ flex: { md: "1 1 120px" } }} label={t("action")} placeholder="ip.ban, DELETE..." value={filters.action} onChange={setFilter("action")} />
+        <TextField size="small" sx={{ flex: { md: "1 1 120px" } }} label={t("ip")} value={filters.ip} onChange={setFilter("ip")} />
         <TextField size="small" type="date" label={t("from")} InputLabelProps={{ shrink: true }} value={filters.date_from} onChange={setFilter("date_from")} />
         <TextField size="small" type="date" label={t("to")} InputLabelProps={{ shrink: true }} value={filters.date_to} onChange={setFilter("date_to")} />
         <LoadingButton icon="fa-solid fa-rotate-left" className="cw-toolbar-button" variant="outlined" onClick={reset}>{t("reset")}</LoadingButton>

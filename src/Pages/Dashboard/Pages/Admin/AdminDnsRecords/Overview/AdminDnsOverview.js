@@ -20,6 +20,7 @@ import DataTable from "../../../../../../Components/Table/DataTable";
 import GlobalContext from "../../../../../../Context/GlobalContext";
 import axios from "../../../../../../utils/axios";
 import { DNS_RECORD_CREATED } from "../../../../../../utils/dnsRecordJob";
+import { dnsRecordData, dnsRecordName } from "../../../../../../utils/dnsRecordName";
 import classes from "./AdminDnsOverview.module.css";
 import colors from "../../../../../../Context/Colors";
 import CustomCopyIcon from "../../../../../../Components/CustomIcon/CustomCopyIcon";
@@ -99,8 +100,7 @@ export default function AdminDnsOverview(props) {
         
         const copyDnsRecord = (e) => {
           e.stopPropagation();
-          const fullDomain = `${params.row.record}.${params.row.zone}`;
-          navigator.clipboard.writeText(fullDomain);
+          navigator.clipboard.writeText(dnsRecordName(params.row));
           toast.success(counterpart("dashboard.dnsRecordsPage.message.successCopyRecord"));
         };
         
@@ -135,9 +135,7 @@ export default function AdminDnsOverview(props) {
             };
           }
           // Handle both string and array formats for the data field
-          const formattedData = Array.isArray(item.data)
-            ? item.data.join(" | ")
-            : item.data.replace(/,/g, " | ");
+          const formattedData = dnsRecordData(item.data);
   
           acc[zone].data.push({
             ...item,
@@ -285,9 +283,7 @@ export default function AdminDnsOverview(props) {
         };
       }
 
-      const formattedData = Array.isArray(item.data)
-        ? item.data.join(" | ")
-        : item.data.replace(/,/g, " | ");
+      const formattedData = dnsRecordData(item.data);
   
       acc[zone].data.push({
         ...item,
@@ -319,7 +315,7 @@ export default function AdminDnsOverview(props) {
         onMultiDelete={deleteDnsRecordsHandler}
         onDelete={deleteDnsHandler}
         loading={loading}
-        name={selectedDnsRecord?.name}
+        name={selectedDnsRecord ? `${dnsRecordName(selectedDnsRecord)} (${selectedDnsRecord.type})` : ""}
       />
       {filteredDnsRecords.map((dnsRecord) => (
         <Accordion key={dnsRecord.zone}>
