@@ -118,9 +118,9 @@ pnpm run test
 │ └── Tests
 │ └── Themes
 │ └── utils
-│ └── App.js
-│ └── index.js
-│ └── reportWebVitals.js
-│ └── setupTests.js
+│ └── App.tsx
+│ └── index.tsx
+│ └── reportWebVitals.ts
+│ └── setupTests.ts
 ```
 
