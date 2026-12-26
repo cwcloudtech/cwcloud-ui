@@ -1,6 +1,7 @@
 import { OutlinedInput, Stack } from "@mui/material";
 import { useContext, useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import Translate from "../../../../../../Components/Translate/Translate";
 import {
   Col,
@@ -19,6 +20,7 @@ import colors from "../../../../../../Context/Colors";
 import GlobalContext from "../../../../../../Context/GlobalContext";
 import "../../../../../../common.css";
 import axiosInstance from "../../../../../../utils/axios";
+import { followDnsRecordJob } from "../../../../../../utils/dnsRecordJob";
 import useDnsZones from "./useDnsZones";
 
 const recordType = ["A", "AAAA", "NS", "CNAME", "DNAME", "TXT"];
@@ -78,8 +80,13 @@ function AddDnsRecord(props) {
         ttl: data.ttl,
         data: data.data,
       })
-      .then(() => {
+      .then((res) => {
         setLoadingSubmit(false);
+        if (res.status === 202) {
+          followDnsRecordJob(context.selectedDnsProvider, res.data, context.counterpart);
+        } else {
+          toast.success(context.counterpart("dashboard.dnsRecordsPage.message.successCreate", { name: `${data.name}.${dns_zones.find((zone) => zone.id === selectedZone).name}` }));
+        }
         navigate("/admin/dns-records/overview");
       })
       .catch(() => {

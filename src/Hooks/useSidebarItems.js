@@ -257,7 +257,7 @@ export function useSidebarItems() {
         {
           id: "/kubernetes/environments",
           titleKey: "sidebar.kubernetes.environments",
-          path: "kubernetes/environments"
+          path: "/kubernetes/environments"
         },
       ]
     },

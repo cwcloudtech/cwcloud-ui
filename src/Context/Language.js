@@ -202,6 +202,7 @@ export const englishLanguage = {
         "not_daasapi": "The user is not granted for the DaaS API",
         "not_daasapi_nor_k8sapi": "The user is not granted for the DaaS nor the k8s API",
         "not_implemented": "Not implemented",
+        "dns_job_not_found": "The creation of this DNS record is unknown or too old",
         "unexpected_role_format": "Unexpected roles format",
         "can_not_get_roles": "Can not get roles from GitLab repository",
         "unexpected_chart_format": "Unexpected charts format",
@@ -1861,9 +1862,7 @@ export const englishLanguage = {
                 errors: {
                     couldntCreate: "Couldn't create the k8s environement, please check your inputs",
                     couldntUpdate: "Couldn't update the k8s environement, please check your inputs",
-                    mustSelectChart: "Please select at least one chart",
-                    helmChartsFetch: "Unable to fetch Helm charts from GitLab. Please try again later.",
-                    initializationFailed: "Failed to initialize the environment form. Please try again."
+                    mustSelectChart: "Please select at least one chart"
                 }
             }
         },
@@ -1907,6 +1906,10 @@ export const englishLanguage = {
                 successDelete: "DNS record deleted successfully",
                 successDeleteAll: "All selected DNS records deleted successfully",
                 successCopyRecord: "Record url copied with success",
+                creating: "Creation of the DNS record %(name)s in progress...",
+                successCreate: "DNS record %(name)s created successfully",
+                errorCreate: "The DNS record %(name)s couldn't be created",
+                unknownCreate: "The state of the DNS record %(name)s is unknown: check the list of the records",
             }
         },
         kubernetesDashboardPages: {
@@ -2831,6 +2834,7 @@ export const frenchLanguage = {
         "not_daasapi": "L'utilisateur n'a pas l'api DaaS activée",
         "not_daasapi_nor_k8sapi": "L'utilisateur n'a pas l'api DaaS ni l'api k8s activée",
         "not_implemented": "Fonctionnalité non implémentée",
+        "dns_job_not_found": "La création de cet enregistrement DNS est inconnue ou trop ancienne",
         "unexpected_role_format": "Format des rôles inattendu",
         "unexpected_chart_format": "Format du chart inattendu",
         "can_not_get_helm_charts": "Impossible de récupérer les charts depuis le dépôt gitlab",
@@ -4480,9 +4484,7 @@ export const frenchLanguage = {
                 errors: {
                     couldntCreate: "Impossible de créer l'environnement Kubernetes, veuillez vérifier vos saisies",
                     couldntUpdate: "Impossible de mettre à jour l'environnement Kubernetes, veuillez vérifier vos saisies",
-                    mustSelectChart: "Veuillez sélectionner au moins un graphique",
-                    helmChartsFetch: "Impossible de récupérer les graphiques Helm de GitLab. Veuillez réessayer plus tard.",
-                    initializationFailed: "Échec de l'initialisation du formulaire d'environnement. Veuillez réessayer."
+                    mustSelectChart: "Veuillez sélectionner au moins un graphique"
                 }
             }
         },
@@ -4879,6 +4881,10 @@ export const frenchLanguage = {
                 successDelete: "Enregistrement DNS supprimé avec succès",
                 successDeleteAll: "Tous les enregistrements DNS sélectionnés ont été supprimés avec succès",
                 successCopyRecord: "Enregistrement DNS copié avec succès",
+                creating: "Création de l'enregistrement DNS %(name)s en cours...",
+                successCreate: "Enregistrement DNS %(name)s créé avec succès",
+                errorCreate: "L'enregistrement DNS %(name)s n'a pas pu être créé",
+                unknownCreate: "L'état de l'enregistrement DNS %(name)s est inconnu : vérifiez la liste des enregistrements",
             }
         },
         projectOverview: {

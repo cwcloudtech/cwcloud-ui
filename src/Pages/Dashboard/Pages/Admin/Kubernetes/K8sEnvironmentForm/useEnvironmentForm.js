@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import GlobalContext from "../../../../../../Context/GlobalContext";
 import axiosInstance from "../../../../../../utils/axios";
+import jsonList from "../../../../../../utils/jsonList";
 
 const useEnvironmentForm = () => {
   const { envId } = useParams();
@@ -23,7 +24,6 @@ const useEnvironmentForm = () => {
     args: [],
   });
   const [args, setArgs] = useState([]);
-  const [error, setError] = useState(null);
   const [allObjects, setAllObjects] = useState([]);
   const [selectedObjects, setSelectedObjects] = useState([]);
   const [unselectedObjects, setUnselectedObjects] = useState([]);
@@ -34,7 +34,6 @@ const useEnvironmentForm = () => {
 
   useEffect(() => {
     setLoading(true);
-    setError(null);
     if (envId) {
       initializeEdit();
       return;
@@ -123,59 +122,41 @@ const useEnvironmentForm = () => {
     addEnv();
   };
 
+  const fetchCharts = () =>
+    axiosInstance
+      .get(`/admin/environment/kubernetes/charts`)
+      .then((res) => res.data.map((chart) => chart.name));
+
   const initializeEdit = () => {
+    // the environment is shown even when the charts can't be listed: the error is already notified
     Promise.all([
       axiosInstance.get(`/admin/environment/kubernetes/${envId}`),
-      axiosInstance.get(`/admin/environment/kubernetes/charts`),
+      fetchCharts().catch(() => []),
     ])
-      .then(([envRes, chartsRes]) => {
+      .then(([envRes, charts]) => {
+        const externalCharts = jsonList(envRes.data.external_roles);
+        const selectedCharts = (envRes.data.roles || "").split(";").filter(Boolean)
+          .concat(externalCharts.map((role) => role.name));
         setEnv(envRes.data);
-        setArgs(JSON.parse(envRes.data.args));
-        // set all charts
-        setAllObjects(chartsRes.data.map((chart) => chart.name));
-
-        // set selected charts
-        let selectedCharts = envRes.data.roles.split(";");
-        if (envRes.data.external_roles) {
-          let externalCharts = JSON.parse(envRes.data.external_roles);
-          let externalChartsNames = externalCharts.map((role) => role.name);
-          selectedCharts.push(...externalChartsNames);
-          setExternalRoles(externalCharts);
-        }
+        setArgs(jsonList(envRes.data.args));
+        setExternalRoles(externalCharts);
+        setAllObjects(charts);
         setSelectedObjects(selectedCharts);
-
-        // set unselected charts
-        const unselected = chartsRes.data
-          .filter((chart) => !selectedCharts.includes(chart.name))
-          .map((chart) => chart.name);
-        setUnselectedObjects(unselected);
+        setUnselectedObjects(charts.filter((chart) => !selectedCharts.includes(chart)));
       })
-      .catch((err) => {
-        const errorMessage = err.response?.data?.i18n_code === 'can_not_get_helm_charts'
-          ? counterpart("dashboard.k8sEnvironments.form.errors.helmChartsFetch")
-          : err.response?.data?.message || counterpart("dashboard.k8sEnvironments.form.errors.initializationFailed");
-        setError(errorMessage);
-      })
+      .catch(() => navigate(`/kubernetes/environments`))
       .finally(() => {
         setLoading(false);
       });
   };
 
   const initializeCreate = () => {
-    axiosInstance
-      .get(`/admin/environment/kubernetes/charts`)
-      .then((res) => {
-        let chartsNames = [];
-        res.data.map((chart) => chartsNames.push(chart.name));
-        setAllObjects(chartsNames);
-        setUnselectedObjects(chartsNames);
+    fetchCharts()
+      .then((charts) => {
+        setAllObjects(charts);
+        setUnselectedObjects(charts);
       })
-      .catch((err) => {
-        const errorMessage = err.response?.data?.i18n_code === 'can_not_get_helm_charts'
-          ? counterpart("dashboard.k8sEnvironments.form.errors.helmChartsFetch")
-          : err.response?.data?.message || counterpart("dashboard.k8sEnvironments.form.errors.initializationFailed");
-        setError(errorMessage);
-      })
+      .catch(() => {})
       .finally(() => {
         setLoading(false);
       });
@@ -218,7 +199,6 @@ const useEnvironmentForm = () => {
     externalRoles,
     handleExternalRoleAdd,
     handleExternalRoleDelete,
-    error,
   };
 };
 

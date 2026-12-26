@@ -19,6 +19,7 @@ import DeleteModal from "../../../../../../Components/Modal/DeleteModal";
 import DataTable from "../../../../../../Components/Table/DataTable";
 import GlobalContext from "../../../../../../Context/GlobalContext";
 import axios from "../../../../../../utils/axios";
+import { DNS_RECORD_CREATED } from "../../../../../../utils/dnsRecordJob";
 import classes from "./AdminDnsOverview.module.css";
 import colors from "../../../../../../Context/Colors";
 import CustomCopyIcon from "../../../../../../Components/CustomIcon/CustomCopyIcon";
@@ -37,6 +38,15 @@ export default function AdminDnsOverview(props) {
   const navigate = useNavigate();
   const context = useContext(GlobalContext);
   const _mode = context.mode;
+  const [created, setCreated] = useState(0);
+
+  useEffect(() => {
+    const refresh = (e) => {
+      if (e.detail.provider === context.selectedDnsProvider) setCreated((n) => n + 1);
+    };
+    window.addEventListener(DNS_RECORD_CREATED, refresh);
+    return () => window.removeEventListener(DNS_RECORD_CREATED, refresh);
+  }, [context.selectedDnsProvider]);
 
   const columns = [
     {
@@ -146,7 +156,7 @@ export default function AdminDnsOverview(props) {
         setLoading(false);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, context.selectedDnsProvider]);  
+  }, [navigate, context.selectedDnsProvider, created]);  
 
   const filterDns = (e, zone) => {
     const searchQuery = e.target.value.trim();
