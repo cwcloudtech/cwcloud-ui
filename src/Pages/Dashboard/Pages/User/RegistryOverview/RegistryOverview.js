@@ -417,14 +417,14 @@ function RegistryOverview() {
                                 }
                             </div>
                         </Col>}
-                        {(!loading && (registry.secret_key || registry.access_key)) && <Col xs="12" md="2" className="row"
-                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        {(!loading && (registry.secret_key || registry.access_key)) && <Col xs="12" md="2" className="row mt-3 mt-md-0"
+                            style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <LoadingButton icon="fa-solid fa-key"
                                     loading={loadingUpdate}
                                     color="warning"
                                     onClick={updateRegistryCredentialsHandler}
-                                    style={{ width: '120px', height: '40px', marginLeft: '270px', marginTop: '20px' }}>
+                                    style={{ width: '120px', height: '40px' }}>
                                     <Translate content="common.admin.renewCredentials" />
                                 </LoadingButton>
                             </div>
