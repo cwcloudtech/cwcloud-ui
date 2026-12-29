@@ -11,18 +11,20 @@ import styles from "./SidebarMenuItem.module.css";
 interface SidebarMenuItemProps {
   id: string;
   items?: string[];
-  path: string | undefined;
+  path?: string;
   title: string;
   iconClass?: string;
   icon?: any;
   level?: number;
+  /** Does something here instead of going to a page. */
+  onClick?: () => void;
   children?: React.ReactNode;
 }
 
 // cwclock's SidebarNav link: icon only on the collapsed rail (label in a
 // tooltip), icon + label once expanded. An entry with children is a group:
 // expanded it toggles its sub-links, collapsed it expands the sidebar first.
-function SidebarMenuItem({ id, items, path, title, iconClass, icon, level = 1, children }: SidebarMenuItemProps) {
+function SidebarMenuItem({ id, items, path, title, iconClass, icon, level = 1, onClick, children }: SidebarMenuItemProps) {
   const { pathname } = useLocation();
   const { open, handleDrawerOpen } = useSidebar();
   const isActive = pathname === id || (items || []).includes(pathname);
@@ -76,6 +78,10 @@ function SidebarMenuItem({ id, items, path, title, iconClass, icon, level = 1, c
               setIsExpanded((prev) => !prev);
             }}
           >
+            {content}
+          </button>
+        ) : onClick ? (
+          <button type="button" className={linkClass} onClick={onClick}>
             {content}
           </button>
         ) : (

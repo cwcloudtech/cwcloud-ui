@@ -17,6 +17,7 @@ import {
   FiPackage,
   FiServer,
   FiTag,
+  FiTerminal,
   FiUsers,
   FiWifi,
   FiZap,
@@ -51,6 +52,7 @@ const ICONS: ApiObject = {
   "fa-brands fa-servicestack": FiServer,
   "fa-tower-observation": FiActivity,
   "fa-reply": FiCornerUpLeft,
+  "fa-terminal": FiTerminal,
 };
 
 interface SidebarIconProps {

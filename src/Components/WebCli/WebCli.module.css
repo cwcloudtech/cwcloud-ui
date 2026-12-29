@@ -1,0 +1,153 @@
+.dialog {
+  height: min(720px, calc(100vh - 64px));
+  background: var(--cw-code-bg) !important;
+  color: var(--cw-text) !important;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 16px;
+  background: var(--cw-surface);
+  border-bottom: 1px solid var(--cw-border);
+}
+
+.title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.status {
+  font-size: 0.78rem;
+  color: var(--cw-text-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--cw-radius-sm);
+  background: transparent;
+  color: var(--cw-text-muted);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--cw-bg-alt);
+  color: var(--cw-text);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--cw-focus-ring);
+}
+
+.stop {
+  color: var(--cw-danger);
+}
+
+.screen {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  cursor: text;
+}
+
+/* The theme forces its own font on every element. */
+.screen,
+.screen * {
+  font-family: var(--cw-font-mono) !important;
+}
+
+/* The tables and the banner of cwc keep their shape: the screen scrolls sideways. */
+.output {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  white-space: pre;
+  overflow: visible;
+  background: none;
+}
+
+.info,
+.failure {
+  white-space: pre-wrap;
+}
+
+.info {
+  color: var(--cw-text-muted);
+}
+
+.failure,
+.stderr {
+  color: var(--cw-danger);
+}
+
+:global(:root[data-theme="dark"]) .failure,
+:global(:root[data-theme="dark"]) .stderr,
+:global(:root[data-theme="dark"]) .stop {
+  color: #f87171;
+}
+
+.command {
+  font-weight: 600;
+}
+
+.line {
+  position: sticky;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.prompt {
+  flex-shrink: 0;
+  max-width: 70%;
+  white-space: pre-wrap;
+  color: var(--cw-primary);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--cw-primary);
+}
+
+@media (max-width: 899.95px) {
+  /* Some pages are wider than a phone, and would stretch the terminal with them. */
+  :global(body):has(.dialog) :global(#root) {
+    overflow-x: clip;
+  }
+
+  .dialog {
+    height: 100%;
+  }
+
+  .screen {
+    padding: 10px;
+    font-size: 0.75rem;
+  }
+
+  /* iOS zooms on the inputs below 16px. */
+  .line {
+    font-size: 16px;
+  }
+}

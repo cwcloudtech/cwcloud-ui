@@ -197,6 +197,12 @@ export function useSidebarItems() {
       ],
       condition: isTrue(context.user!.enabled_features.emailapi),
     },
+    {
+      id: "web-cli",
+      titleKey: "sidebar.webCli",
+      iconClass: "fa-terminal",
+      action: "webCli"
+    },
   ];
 
   const sidebarAdminItems = [

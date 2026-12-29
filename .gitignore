@@ -11,6 +11,9 @@
 # production
 /build
 
+# cwc for the web cli (see the Dockerfile)
+/public/web-cli
+
 # misc
 .DS_Store
 .env

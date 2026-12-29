@@ -75,6 +75,16 @@ And updating this environment variable: `REACT_APP_APIURL=http://localhost:8000`
 * Login: `sre-devops@comwork.io`
 * Password: `cloud456` (if you are using an online backend API the password is `Cloud.456`)
 
+## Web cli
+
+The "Web cli" entry of the sidebar opens a terminal which runs [cwc](https://gitness.cwcloud.tech/oss/cwcloud/cwc), compiled to WebAssembly, with the account of the connected user. The docker build downloads the release of `cwc` set in `cli.yaml` and checks its checksum: to upgrade the terminal, change this version for one of a release which has a `js_wasm` archive.
+
+To have it with `pnpm run start`:
+
+```shell
+docker build --target web_cli --output public/web-cli .
+```
+
 ## Unit testing
 
 For unit tests we are using `Jest`. To run unit tests you can run the following command:

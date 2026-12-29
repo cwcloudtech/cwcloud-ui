@@ -1,0 +1,3 @@
+# Release of cwc which the web cli of the console runs: the "js_wasm" archive of
+# https://gitness.cwcloud.tech/oss/cwcloud/cwc/-/releases (from 1.21.11). To upgrade it, change the version.
+version: 1.21.11
