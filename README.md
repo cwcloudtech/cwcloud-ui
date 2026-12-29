@@ -77,7 +77,7 @@ And updating this environment variable: `REACT_APP_APIURL=http://localhost:8000`
 
 ## Web cli
 
-The "Web cli" entry of the sidebar opens a terminal which runs [cwc](https://gitness.cwcloud.tech/oss/cwcloud/cwc), compiled to WebAssembly, with the account of the connected user. The docker build downloads the release of `cwc` set in `cli.yaml` and checks its checksum: to upgrade the terminal, change this version for one of a release which has a `js_wasm` archive.
+The "Web cli" entry of the sidebar opens a terminal which runs [cwc](https://gitness.cwcloud.tech/oss/cwcloud/cwc), compiled to WebAssembly, with the account of the connected user. The docker build downloads the release of `cwc` set in `cli.yaml` and checks its checksum: the GitOps bump rule of `cwc` writes this version at each release. The terminal is upgraded in production with the next version of the console.
 
 To have it with `pnpm run start`:
 

@@ -13,7 +13,7 @@ WORKDIR /web-cli
 COPY cli.yaml /cli.yaml
 
 RUN set -eu; \
-    version="$(sed -n 's/^version: *//p' /cli.yaml)"; \
+    version="$(sed -n 's/^version: *"\{0,1\}\([^" ]*\).*/\1/p' /cli.yaml)"; \
     archive="cwc_${version}_js_wasm.tar.gz"; \
     url="${CWC_RELEASES_URL}/v${version}/downloads"; \
     cd /tmp; \
