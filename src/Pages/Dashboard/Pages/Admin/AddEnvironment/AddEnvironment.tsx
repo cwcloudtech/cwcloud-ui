@@ -80,7 +80,7 @@ function AddEnvironment() {
             setLoadingSubmit(false)
         }
 
-        axios.post(`/admin/environment`, { ...environment, roles: selectedRoles })
+        axios.post(`/admin/environment`, { ...environment, args, roles: selectedRoles, subdomains: subdomains.join(';') })
             .then(response => {
                 setLoadingSubmit(false)
                 navigate('/admin/environment/overview')
@@ -94,8 +94,6 @@ function AddEnvironment() {
         const updatedSubdomains = [...subdomains]
         updatedSubdomains[index] = value
         setSubdomains(updatedSubdomains)
-        const joinedSubdomains = subdomains.join(';')
-        setEnvironment({ ...environment, subdomains: joinedSubdomains })
     }
 
     const handleAddNewSubdomain = () => {
