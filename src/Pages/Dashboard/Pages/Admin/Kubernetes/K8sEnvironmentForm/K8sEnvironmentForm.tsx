@@ -96,13 +96,13 @@ function K8sEnvironmentForm(props: K8sEnvironmentFormProps) {
       <ArgModal
         title={
           selectedArg
-            ? "dashboard.function.inputs.args.addModalTitle"
-            : "dashboard.function.inputs.args.editModalTitle"
+            ? "dashboard.function.inputs.args.editModalTitle"
+            : "dashboard.function.inputs.args.addModalTitle"
         }
         isOpen={showArgsModalForm}
         toggle={() => setShowArgsModalForm((prev) => !prev)}
-        variable={args[args.length - 1]}
-        index={args.length - 1}
+        variable={selectedArg ? selectedArg.value : args[args.length - 1]}
+        index={selectedArg ? selectedArg.index : args.length - 1}
         onClick={handleChangeArgs}
       />
       <AddExternalChartModal

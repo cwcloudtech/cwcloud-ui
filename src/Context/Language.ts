@@ -849,7 +849,7 @@ export const englishLanguage = {
                 },
                 args: {
                     title: "Arguments",
-                    name: "Argment name",
+                    name: "Argument name",
                     placeholder: "Put the arg's name",
                     addModalTitle: "Add argument",
                     editModalTitle: "Edit argument",
@@ -3506,6 +3506,7 @@ export const frenchLanguage = {
                     addModalTitle: "Ajouter un argument",
                     editModalTitle: "Editer un argument",
                     name: "Nom de l'argument",
+                    placeholder: "Mettre le nom de l'argument",
                     noArgs: "Il n'y a pas encore d'arguments."
                 },
                 env_vars: {
