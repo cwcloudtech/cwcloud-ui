@@ -131,6 +131,113 @@
   caret-color: var(--cw-primary);
 }
 
+/* A program on the whole screen: ROW_HEIGHT of FullScreen.tsx is the height of a row. */
+.measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+}
+
+.fullScreen {
+  overflow: hidden;
+  cursor: default;
+}
+
+.fullScreen .line {
+  height: 0;
+  overflow: hidden;
+}
+
+.grid {
+  line-height: 15px;
+  white-space: pre;
+}
+
+.row {
+  height: 15px;
+}
+
+.row span {
+  vertical-align: top;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.dim {
+  opacity: 0.75;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.color0 { color: #475569; }
+.color1 { color: #b3261e; }
+.color2 { color: #1a7340; }
+.color3 { color: #875300; }
+.color4 { color: #0b5cad; }
+.color5 { color: #7a3fb0; }
+.color6 { color: #0e6b6b; }
+.color7 { color: #334155; }
+.color8 { color: #64748b; }
+.color9 { color: #c93a30; }
+.color10 { color: #208a4d; }
+.color11 { color: #9a6200; }
+.color12 { color: #1a6fc9; }
+.color13 { color: #8f52c7; }
+.color14 { color: #128080; }
+.color15 { color: #0f172a; }
+
+:global(:root[data-theme="dark"]) .color0 { color: #89888d; }
+:global(:root[data-theme="dark"]) .color1 { color: #f57f6c; }
+:global(:root[data-theme="dark"]) .color2 { color: #6fcf97; }
+:global(:root[data-theme="dark"]) .color3 { color: #e9be74; }
+:global(:root[data-theme="dark"]) .color4 { color: #7cb8f2; }
+:global(:root[data-theme="dark"]) .color5 { color: #cbb2f5; }
+:global(:root[data-theme="dark"]) .color6 { color: #5fd3d3; }
+:global(:root[data-theme="dark"]) .color7 { color: #ececef; }
+:global(:root[data-theme="dark"]) .color8 { color: #a4a3a8; }
+:global(:root[data-theme="dark"]) .color9 { color: #ff9c8c; }
+:global(:root[data-theme="dark"]) .color10 { color: #8be3ae; }
+:global(:root[data-theme="dark"]) .color11 { color: #f5d08f; }
+:global(:root[data-theme="dark"]) .color12 { color: #9acbf8; }
+:global(:root[data-theme="dark"]) .color13 { color: #dccaf9; }
+:global(:root[data-theme="dark"]) .color14 { color: #86e3e3; }
+:global(:root[data-theme="dark"]) .color15 { color: #ffffff; }
+
+.background0 { background: #000000; }
+.background1 { background: #8d1300; }
+.background2 { background: #0d532a; }
+.background3 { background: #703800; }
+.background4 { background: #0b4c8c; }
+.background5 { background: #5c2d9a; }
+.background6 { background: #5fd3d3; }
+.background7 { background: #737278; }
+.background8 { background: #a4a3a8; }
+.background9 { background: #ff9c8c; }
+.background10 { background: #8be3ae; }
+.background11 { background: #f5d08f; }
+.background12 { background: #9acbf8; }
+.background13 { background: #dccaf9; }
+.background14 { background: #86e3e3; }
+.background15 { background: #ffffff; }
+
+/* The chosen line, in every theme. */
+.row .background6.color0 {
+  color: #101418 !important;
+}
+
+.reverse {
+  background: var(--cw-text);
+  color: var(--cw-code-bg) !important;
+}
+
 @media (max-width: 899.95px) {
   /* Some pages are wider than a phone, and would stretch the terminal with them. */
   :global(body):has(.dialog) :global(#root) {
