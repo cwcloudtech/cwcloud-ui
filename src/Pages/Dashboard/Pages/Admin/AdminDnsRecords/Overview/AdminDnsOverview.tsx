@@ -124,8 +124,12 @@ export default function AdminDnsOverview(props: AdminDnsOverviewProps) {
   ];
 
   useEffect(() => {
-    setLoading(true);
     context.setIsGlobal(false);
+    if (!context.selectedDnsProvider) {
+      setLoading(!context.dnsProviders);
+      return;
+    }
+    setLoading(true);
     axios
       .get(`/admin/dns/${context.selectedDnsProvider}/list`)
       .then((res) => {
@@ -159,7 +163,7 @@ export default function AdminDnsOverview(props: AdminDnsOverviewProps) {
         setLoading(false);
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, context.selectedDnsProvider, created]);  
+  }, [navigate, context.selectedDnsProvider, context.dnsProviders, created]);  
 
   const filterDns = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, zone: any) => {
     const searchQuery = e.target.value.trim();

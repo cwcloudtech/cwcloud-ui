@@ -41,7 +41,6 @@ function IndexNavbar() {
   const context = useContext(GlobalContext);
   const _mode = context.mode;
   const [backendVersion, setBackendVersion] = useState("");
-  const [selectedDnsProvider, setSelectedDnsProvider] = useState(context.selectedDnsProvider);
   const frontendVersion = process.env.REACT_APP_VERSION;
   const { pathname } = useLocation();
   const isDNSpage = pathname.includes("dns");
@@ -71,7 +70,6 @@ function IndexNavbar() {
   const selectDnsProviderHandler = (providerName: any) => {
     const _providers = [...context.dnsProviders];
     const providerIndex = _providers.findIndex((p) => p === providerName);
-    setSelectedDnsProvider(_providers[providerIndex]);
     context.setSelectedDnsProvider(_providers[providerIndex]);
   };
   const selectRegionHandler = (regionName: any) => {
@@ -124,7 +122,7 @@ function IndexNavbar() {
           {isDNSpage ? (
             <DnsDropdown
               id="demo-customized-select"
-              value={selectedDnsProvider}
+              value={context.selectedDnsProvider}
               onChange={(e: any) => {
                 selectDnsProviderHandler(e.target.value);
               }}

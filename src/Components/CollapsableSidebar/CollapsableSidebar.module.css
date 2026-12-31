@@ -23,7 +23,8 @@
   border-right: 1px solid var(--cw-border);
   transition: width var(--cw-transition);
   flex-shrink: 0;
-  z-index: 1100;
+  /* above the content, under the modals (1000 and more) */
+  z-index: 990;
 }
 
 .sidebarColExpanded {

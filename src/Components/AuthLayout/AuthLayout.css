@@ -410,3 +410,14 @@
   text-align: center;
   margin-top: var(--cw-spacing-sm);
 }
+
+/* The QR code of the 2FA setup: on white in both themes, or phones don't read it. */
+.cw-auth-qr {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--cw-spacing-lg);
+}
+
+.cw-auth-qr canvas {
+  border-radius: var(--cw-radius-sm);
+}

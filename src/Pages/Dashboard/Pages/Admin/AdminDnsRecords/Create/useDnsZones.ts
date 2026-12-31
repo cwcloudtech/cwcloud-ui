@@ -10,6 +10,10 @@ const useDnsZones = () => {
   const navigate = useNavigate();
 
   React.useEffect(() => {
+    if (!context.selectedDnsProvider) {
+      setLoading(!context.dnsProviders);
+      return;
+    }
     setLoading(true);
     axiosInstance
       .get(`/admin/dns/${context.selectedDnsProvider}/dns_zones`)
@@ -24,7 +28,7 @@ const useDnsZones = () => {
         navigate("/notfound");
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [context.selectedDnsProvider]);
+  }, [context.selectedDnsProvider, context.dnsProviders]);
 
   return { dns_zones, loading };
 };

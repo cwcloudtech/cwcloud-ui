@@ -1,16 +1,13 @@
 import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import classes from '../public.module.css';
-import { Row, Col, Input, Form, FormGroup, Label } from "reactstrap";
-import BackGroundImage from "../../../assets/images/background.png"
+import { Spinner } from "reactstrap";
+import AuthLayout from "../../../Components/AuthLayout/AuthLayout";
 import Translate from "../../../Components/Translate/Translate";
-import LoadingButton from "../../../Components/LoadingButton/LoadingButton";
 import { QRCodeCanvas } from 'qrcode.react';
 import LoadingSpinner from "../../../Components/LoadingSpinner/LoadingSpinner";
 import { toast } from "react-toastify";
 import axios from "../../../utils/axios";
 import GlobalContext from "../../../Context/GlobalContext";
-import logoimage from '../../../utils/logo';
 import { docsPage } from "../../../utils/docs";
 function SetMultiFactor() {
     const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -57,90 +54,64 @@ function SetMultiFactor() {
         return formattedOtpCode
     }
 
+    if (loading) return <AuthLayout><LoadingSpinner disableBackgroundColor containerHeight="300px" /></AuthLayout>
+
     return (
-        <Row className={classes.row} >
-            <Col md="8" sm="0" className={classes.backgroundLogin}>
-                <img className={classes.imageStyle} src={BackGroundImage} alt="background"></img>
-            </Col>
-            {!loading ? <Col md="4" sm="12" className={classes.mainContainer}>
-                <Row style={{ width: "100%" }}>
-                    <Col className={classes.logoContainer}>
-                        <img src={logoimage()} className={classes.cwcloudLogo} alt="logo" />
-                    </Col>
-                </Row>
-                <Row style={{ width: "100%" }}>
-                    <Col className="formContainer">
-                        <Row className={classes.form}>
-                            <Col style={{ padding: "0" }}>
-                                <h4 className={classes.headerTitle}>
-                                    <Translate content="setup2fa.title" />
-                                </h4>
-                                <h5 className={classes.headerTitle} style={{ fontSize: '12px' }}>
-                                    <span className={classes.subtitleStyle}>
-                                        <Translate content="setup2fa.instruction.part1" />
-                                        <a className={classes.wikiDoc} href={docsPage('subscription/#2fa--mfa-multiple-factor-authentication')} target="_blank" rel="noreferrer">
-                                            <Translate content="setup2fa.instruction.part2" />
-                                        </a>{" "}
-                                        <Translate content="setup2fa.instruction.part3" />
-                                    </span>
-                                </h5>
-                            </Col>
-                            <Col style={{ padding: "0" }}>
-                                <h4 className={classes.emailStyle}>
-                                    <Translate content="setup2fa.scan" />
-                                </h4>
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-                                    <QRCodeCanvas size={200} value={`${otpUri}`} />
-                                </div>
-                            </Col>
-                            <Col style={{ padding: "0" }}>
-                                <h4 className={classes.emailStyle}>
-                                    <Translate content="setup2fa.cantScan" />
-                                </h4>
-                                <h4 className={classes.emailStyle} style={{ color: 'black', fontSize: '13px' }}>
-                                    <Translate content="setup2fa.addManualDescription" />
-                                </h4>
-                                <h4 className={classes.emailStyle} style={{ color: 'black', fontSize: '13px' }}>
-                                    <Translate content="setup2fa.account" />: CWCloud:{context.user!.email}
-                                </h4>
-                                <h4 className={classes.emailStyle} style={{ color: 'black', fontSize: '13px' }}>
-                                    <Translate content="setup2fa.key" />: {getOtpCodeFormatted()}
-                                </h4>
-                            </Col>
-                            <Col style={{ padding: "0" }}>
-                                <Form>
-                                    <FormGroup floating>
-                                        <Input
-                                            id="verification"
-                                            placeholder={context.counterpart('setup2fa.verificationCodePlacehold')}
-                                            value={verificationCode}
-                                            onFocus={() => { setErrorMessage(null) }}
-                                            onChange={(e) => { setVerificationCode(e.target.value) }}
-                                        />
-                                        <Label for="verification">
-                                            <Translate content="setup2fa.verificationCodePlacehold" />
-                                        </Label>
-                                    </FormGroup>
-                                </Form>
-                            </Col>
-                            {errorMessage && <Col style={{ padding: "0", marginTop: "20px" }}>
-                                <h5 className={classes.itemTextError} style={{ color: 'red' }}>
-                                    {errorMessage}
-                                </h5>
-                            </Col>}
-                            <Col style={{ padding: "0" }}>
-                                <LoadingButton loading={loadingSubmit} icon="fa-solid fa-right-to-bracket" className={classes.buttonStyle} onClick={enabledMultiFactorHandler}>
-                                    <Translate content="common.button.verifyCode" style={{ color: "white" }} />
-                                </LoadingButton>
-                            </Col>
-                        </Row>
-                    </Col>
-                </Row>
-            </Col> :
-                <Col>
-                    <LoadingSpinner />
-                </Col>}
-        </Row>
+        <AuthLayout>
+            <h1>
+                <Translate content="setup2fa.title" />
+            </h1>
+            <p className="cw-auth-subtitle">
+                <Translate content="setup2fa.instruction.part1" />{" "}
+                <a href={docsPage('subscription/#2fa--mfa-multiple-factor-authentication')} target="_blank" rel="noreferrer">
+                    <Translate content="setup2fa.instruction.part2" />
+                </a>{" "}
+                <Translate content="setup2fa.instruction.part3" />
+            </p>
+            <p className="cw-auth-subtitle">
+                <Translate content="setup2fa.scan" />
+            </p>
+            <div className="cw-auth-qr">
+                <QRCodeCanvas size={200} marginSize={2} value={`${otpUri}`} />
+            </div>
+            <p className="cw-auth-subtitle">
+                <Translate content="setup2fa.cantScan" />{" "}
+                <Translate content="setup2fa.addManualDescription" />
+            </p>
+            <p className="cw-auth-subtitle">
+                <Translate content="setup2fa.account" />: <strong>CWCloud:{context.user!.email}</strong>
+                <br />
+                <Translate content="setup2fa.key" />: <strong>{getOtpCodeFormatted()}</strong>
+            </p>
+            <form
+                onSubmit={(e) => {
+                    e.preventDefault();
+                    enabledMultiFactorHandler();
+                }}
+            >
+                <div className="cw-field">
+                    <label className="cw-label" htmlFor="verification">
+                        <Translate content="setup2fa.verificationCodePlacehold" />
+                    </label>
+                    <input
+                        id="verification"
+                        className={`cw-input ${errorMessage ? "cw-input-invalid" : ""}`}
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        value={verificationCode}
+                        onFocus={() => setErrorMessage(null)}
+                        onChange={(e) => setVerificationCode(e.target.value)}
+                        required
+                    />
+                    {errorMessage && <div className="cw-input-hint">{errorMessage}</div>}
+                </div>
+                <button className="cw-button" type="submit" disabled={loadingSubmit}>
+                    {loadingSubmit ? <Spinner size="sm" /> : <i className="fa-solid fa-right-to-bracket" />}
+                    <Translate content="common.button.verifyCode" />
+                </button>
+            </form>
+        </AuthLayout>
     )
 }
 

@@ -34,7 +34,10 @@ const AppContext = (props: AppContextProps) => {
             setSelectedProvider(providers[0])
             LocalStorageService.setProvider(providers[0].name)
         }
-        if (dnsProviders) {
+    }, [providers])
+
+    useEffect(() => {
+        if (dnsProviders?.length) {
             if (LocalStorageService.getDnsProvider()) {
                 const localProvider = LocalStorageService.getDnsProvider()
                 const providerIndex = dnsProviders.findIndex((p: any) => p === localProvider)
@@ -44,7 +47,7 @@ const AppContext = (props: AppContextProps) => {
             setSelectedDnsProvider(dnsProviders[0])
             LocalStorageService.setDnsProvider(dnsProviders[0])
         }
-    }, [providers, dnsProviders])
+    }, [dnsProviders])
 
     useEffect(() => {
         if (selectedProvider && currentUser) {

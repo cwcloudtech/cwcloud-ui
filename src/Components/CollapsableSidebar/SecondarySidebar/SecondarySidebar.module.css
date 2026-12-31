@@ -6,7 +6,7 @@
   display: flex;
   height: 100vh;
   flex-shrink: 0;
-  z-index: 1090;
+  z-index: 980;
 }
 
 /* cwclock's AiAssistant conversations rail. */
