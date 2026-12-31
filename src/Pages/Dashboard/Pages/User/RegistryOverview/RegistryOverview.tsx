@@ -16,6 +16,7 @@ import LoadingButton from '../../../../../Components/LoadingButton/LoadingButton
 import colors from '../../../../../Context/Colors';
 import TransferRegistryModal from '../../../../../Components/Modal/TransferModals/TransferRegistryModal'
 import sliceIfNeeded from '../../../../../utils/stringSlice';
+import DockerLoginPanel from './DockerLoginPanel';
 
 function RegistryOverview() {
     const { registryId } = useParams()
@@ -457,6 +458,14 @@ function RegistryOverview() {
                     }
                 </Container >
             </Row >
+            {/* a renewal replaces the credentials: the panel starts again */}
+            {!loading && registry.status === 'active' && registry.endpoint && (registry.secret_key || registry.access_key) &&
+                <DockerLoginPanel
+                    key={`${registry.access_key}${registry.secret_key}`}
+                    url={is_admin
+                        ? `/admin/registry/${registry.id}/docker-login`
+                        : `/registry/${context.selectedProvider.name}/${context.region.name}/${registry.id}/docker-login`} />
+            }
             {!loading && <Row className="blocMargin">
                 <h2 className="titleStyle" style={{color: colors.mainText[_mode]}}><Translate content="dashboard.registryOverview.fields.deleteTitle" /></h2>
                 <Container style={{backgroundColor: colors.secondBackground[_mode], border: '1px solid '+colors.border[_mode], borderRadius: "7px"}} fluid>

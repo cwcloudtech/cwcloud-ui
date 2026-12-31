@@ -104,6 +104,8 @@ export const englishLanguage = {
         "registry_deleted": "Registry successfully deleted",
         "registry_updated": "Registry successfully updated",
         "registry_not_found": "Registry not found",
+        "registry_not_ready": "This registry isn't ready yet",
+        "registry_credentials_to_renew": "This registry has no credentials for docker: renew its credentials to have some",
         "permission_denied": "Permission denied",
         "auth_failed": "Authentication failed",
         "account_not_confirmed": "Your account has not been confirmed yet: open the link in the confirmation email, or ask for a new one",
@@ -207,6 +209,8 @@ export const englishLanguage = {
         "dns_record_not_found": "This DNS record doesn't exist anymore: reload the list",
         "dns_record_type_not_supported": "This provider doesn't support this type of DNS record",
         "dns_not_supported": "This provider doesn't manage DNS zones",
+        "bucket_not_supported": "This provider doesn't support buckets",
+        "registry_not_supported": "This provider doesn't support registries",
         "unexpected_role_format": "Unexpected roles format",
         "can_not_get_roles": "Can not get roles from GitLab repository",
         "unexpected_chart_format": "Unexpected charts format",
@@ -1573,6 +1577,13 @@ export const englishLanguage = {
         },
         registryOverview: {
             back: "Back to registries",
+            docker: {
+                title: "Docker login",
+                description: "The commands to push your images with the docker cli.",
+                show: "Get the docker credentials",
+                expires: "This password is valid until",
+                permanent: "This password doesn't expire: it changes when you renew the credentials."
+            },
             labels: {
                 registryId: "Registry ID",
                 registryEndpoint: "Registry endpoint",
@@ -2761,6 +2772,8 @@ export const frenchLanguage = {
         "registry_deleted": "Registry supprimée avec succès",
         "registry_updated": "Registry mise à jour avec succès",
         "registry_not_found": "Registry introuvable",
+        "registry_not_ready": "Cette registry n'est pas encore prête",
+        "registry_credentials_to_renew": "Cette registry n'a pas d'identifiants pour docker : renouvelez ses credentials pour en avoir",
         "permission_denied": "Autorisation refusée",
         "auth_failed": "Échec de l'authentification",
         "account_not_confirmed": "Votre compte n'a pas encore été confirmé : ouvrez le lien de l'email de confirmation, ou demandez-en un nouveau",
@@ -2862,6 +2875,8 @@ export const frenchLanguage = {
         "dns_record_not_found": "Cet enregistrement DNS n'existe plus : rechargez la liste",
         "dns_record_type_not_supported": "Ce fournisseur ne prend pas en charge ce type d'enregistrement DNS",
         "dns_not_supported": "Ce fournisseur ne gère pas de zones DNS",
+        "bucket_not_supported": "Ce fournisseur ne prend pas en charge les buckets",
+        "registry_not_supported": "Ce fournisseur ne prend pas en charge les registries",
         "unexpected_role_format": "Format des rôles inattendu",
         "unexpected_chart_format": "Format du chart inattendu",
         "can_not_get_helm_charts": "Impossible de récupérer les charts depuis le dépôt gitlab",
@@ -4220,6 +4235,13 @@ export const frenchLanguage = {
         },
         registryOverview: {
             back: "Retour aux registries",
+            docker: {
+                title: "Connexion docker",
+                description: "Les commandes pour envoyer vos images avec la cli docker.",
+                show: "Obtenir les identifiants docker",
+                expires: "Ce mot de passe est valable jusqu'au",
+                permanent: "Ce mot de passe n'expire pas : il change quand vous renouvelez les credentials."
+            },
             labels: {
                 registryId: "Id de registre",
                 registryEndpoint: "Endpoint de registre",

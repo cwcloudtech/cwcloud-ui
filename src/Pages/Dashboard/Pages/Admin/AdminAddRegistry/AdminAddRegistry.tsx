@@ -35,7 +35,7 @@ function AdminAddRegistry(props: AdminAddRegistryProps) {
     useEffect(() => {
         context.setIsGlobal(false)
         setServiceNotAvailable(false)
-        if (!context.selectedProvider.registry_available_regions.includes(context.region.name))
+        if (!context.selectedProvider.registry_available_regions?.includes(context.region.name))
             return setServiceNotAvailable(true)
         axios.get("/admin/user/all")
             .then(res => {

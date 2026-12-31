@@ -35,7 +35,7 @@ function AdminAddBucket(props: AdminAddBucketProps) {
     useEffect(() => {
         context.setIsGlobal(false)
         setServiceNotAvailable(false)
-        if (!context.selectedProvider.bucket_available_regions.includes(context.region.name))
+        if (!context.selectedProvider.bucket_available_regions?.includes(context.region.name))
             return setServiceNotAvailable(true)
         axios.get("/admin/user/all")
             .then(res => {
