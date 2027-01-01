@@ -11,7 +11,7 @@ import EUImage from "../assets/images/eu-region.png"
 const srcimage = (region: string) => {
     if (!region) {
         return EUImage
-    } else if (region.startsWith("fr") || region.startsWith("FR") || region.startsWith("GRA") || region.startsWith("SBG") || region.startsWith("eu-west-3") || region.startsWith("europe-west9")) {
+    } else if (region.startsWith("fr") || region.startsWith("FR") || region.startsWith("GRA") || region.startsWith("SBG") || region.startsWith("par") || region.startsWith("eu-west-3") || region.startsWith("europe-west9")) {
         return FRImage
     } else if (region.startsWith("be") || region.startsWith("europe-west1")) {
         return BEImage
