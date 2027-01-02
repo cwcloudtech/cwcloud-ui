@@ -110,8 +110,9 @@ function Dashboard() {
         >
           <Sidebar />
           <SecondarySidebarSlot />
-          <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>
+          <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: { xs: 1.5, md: 3 } }}>
             <IndexNavbar />
+            <SecondarySidebarSlot inPage />
             <div className={classes.contentBlock}>
               <Suspense fallback={null}>
               <Routes>

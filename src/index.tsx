@@ -5,6 +5,7 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "react-loading-skeleton/dist/skeleton.css";
+import "./Themes/mobile.css";
 
 const LightTheme = React.lazy(() => import('./Themes/Light/lightTheme'));
 const DarkTheme = React.lazy(() => import('./Themes/Dark/darkTheme'));

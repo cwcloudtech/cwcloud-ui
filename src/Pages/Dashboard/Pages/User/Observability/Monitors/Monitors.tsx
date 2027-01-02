@@ -339,7 +339,7 @@ function Monitors(props: MonitorsProps) {
                 name={shortname(selectedMonitor?.name, selectedMonitor?.hash)}
                 loading={loadingDelete}
             />
-             <Row style={{ paddingBottom: "20px" }}>
+             <Row className="gy-3" style={{ paddingBottom: "20px" }}>
                 <Col md="7">
                     <TextField
                         onChange={(e) => filterMonitors(e)}

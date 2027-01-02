@@ -292,7 +292,7 @@ export default function Ingresses(props: IngressesProps) {
       />
       <Row>
         <Col>
-          <div style={{ paddingBottom: "20px", display: "flex", alignItems:"center", justifyContent: "space-between" }}>
+          <div className="instanceCreation" style={{ paddingBottom: "20px" }}>
             <TextField
               onChange={(e) => filterIngresses(e)}
               style={{ width: "80%" }}

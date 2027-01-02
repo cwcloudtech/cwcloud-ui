@@ -179,7 +179,7 @@ const DragDropList = (props: DragDropListProps) => {
                         onDrop={handleDrop(title, Math.max(items.length - 1, 0))}
                         sx={{
                             width: "100%",
-                            height: 430,
+                            height: { xs: 240, md: 430 },
                             bgcolor: colors.secondBackground[_mode],
                             overflow: "auto",
                             overflowX: "hidden",
@@ -192,7 +192,7 @@ const DragDropList = (props: DragDropListProps) => {
                             const labelId = `transfer-list-all-item-${value}-label`;
                             return (
                                 <Row key={value}>
-                                    <Col xs={8} md={9} lg={10}>
+                                    <Col xs={10} md={9} lg={10}>
                                                 <ListItem
                                                     draggable
                                                     onDragStart={handleDragStart(title, index)}
@@ -279,8 +279,8 @@ const DragDropList = (props: DragDropListProps) => {
                             }
                         </div>
                     </Grid>
-                    <Grid xs={5} item>{customList('Choices', props.unselectedRoles)}</Grid>
-                    <Grid xs={2} item >
+                    <Grid xs={12} md={5} item>{customList('Choices', props.unselectedRoles)}</Grid>
+                    <Grid xs={12} md={2} item className={classes.moveButtons}>
                         <Grid container direction="column" alignItems="center">
                             <MButton
                                 sx={{ my: 0.5 }}
@@ -308,7 +308,7 @@ const DragDropList = (props: DragDropListProps) => {
                             </MButton>
                         </Grid>
                     </Grid>
-                    <Grid xs={5} item>{customList('Chosen', props.selectedRoles)}</Grid>
+                    <Grid xs={12} md={5} item>{customList('Chosen', props.selectedRoles)}</Grid>
                 </Grid>
             </Col>
         </Row>

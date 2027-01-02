@@ -12,6 +12,8 @@ import UserMenu from "./UserMenu";
 import Tooltip from "../../../Components/Common/Tooltip";
 import DnsDropdown from "../../../Components/Dropdown/DnsDropdown";
 import SearchIcon from '@mui/icons-material/Search';
+import { FiMenu } from "react-icons/fi";
+import { useSidebar } from "../../../Hooks/useSidebar";
 
 
 interface RowProps {
@@ -39,6 +41,8 @@ const Row = ({ vertical, horizontal, style, children, ...props }: RowProps) => (
 
 function IndexNavbar() {
   const context = useContext(GlobalContext);
+  const { mobile, open, handleDrawerOpen } = useSidebar();
+  const menuLabel = context.language !== "fr" ? "Open the menu" : "Ouvrir le menu";
   const _mode = context.mode;
   const [backendVersion, setBackendVersion] = useState("");
   const frontendVersion = process.env.REACT_APP_VERSION;
@@ -97,26 +101,33 @@ function IndexNavbar() {
       vertical="center"
       horizontal="space-between"
     >
-      <Row vertical="center">
+      <Row className={classes.leftPart} vertical="center">
+        {mobile && (
+          <button type="button" className={classes.menuButton} onClick={handleDrawerOpen} aria-label={menuLabel} aria-expanded={open}>
+            <FiMenu />
+          </button>
+        )}
         <span
           className={classes.title}
           style={{ color: colors.mainTitle[_mode] }}
         >
           {title}
         </span>
-        <Tooltip label="CTRL + s" position="bottom">
+        <Tooltip label={mobile ? null : "CTRL + s"} position="bottom">
           <button
             className={`cw-input ${classes.searchButton}`}
             onClick={handleSearchButtonClick}
+            aria-label={context.counterpart("searchModal.searchButton")}
           >
             <SearchIcon style={{ fontSize: "20px" }} />
-            <span style={{ marginLeft: '8px' }}>
+            <span className={classes.searchLabel}>
               <Translate content="searchModal.searchButton" />
             </span>
           </button>
         </Tooltip>
       </Row>
       <Row className={classes.rightPart} vertical="center">
+        {(isDNSpage || showProviderAndRegion) && <div className={classes.selects}>
         {isDNSpage && <Col></Col>}
         <Col>
           {isDNSpage ? (
@@ -168,12 +179,15 @@ function IndexNavbar() {
             )}
           </Col>
         )}
+        </div>}
         {showProviderAndRegion && <div className={classes.separator}></div>}
+        <div className={classes.userMenu}>
         <UserMenu
           onLogout={handleLogout}
           backendVersion={backendVersion}
           frontendVersion={frontendVersion}
         />
+        </div>
       </Row>
     </Row>
   );

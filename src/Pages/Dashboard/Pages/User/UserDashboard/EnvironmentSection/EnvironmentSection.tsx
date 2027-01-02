@@ -44,7 +44,7 @@ function EnvironmentSection({
       <Row>
         {!loading
           ? environments.map((environment) => (
-            <Col xs='5' md='3' className={classes.cardColumn}>
+            <Col xs='12' sm='6' md='3' className={classes.cardColumn}>
               <EnvironmentCard
                   key={environment.id}
                   name={environment.name}
@@ -63,7 +63,7 @@ function EnvironmentSection({
             </Col>
             ))
           : Array.from({ length: maxItems }).map((_, index) => (
-            <Col xs='5' md='3' className={classes.cardColumn}>
+            <Col xs='12' sm='6' md='3' className={classes.cardColumn}>
               <EnvironmentCard loading key={index} onClick={() => {}} />
             </Col>
             ))}

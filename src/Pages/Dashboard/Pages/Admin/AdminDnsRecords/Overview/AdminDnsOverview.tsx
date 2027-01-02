@@ -336,7 +336,7 @@ export default function AdminDnsOverview(props: AdminDnsOverviewProps) {
               <Col md="11">
                 <div
                   style={{ paddingBottom: "20px" }}
-                  className={classes.clusterCreation}
+                  className="instanceCreation"
                 >
                   <TextField
                     onChange={(e) => filterDns(e, dnsRecord.zone)}

@@ -243,7 +243,7 @@ export default function Secrets(props: SecretsProps) {
       />
       <Row>
         <Col>
-          <div style={{ paddingBottom: "20px", display: "flex", alignItems:"center", justifyContent: "space-between" }}>
+          <div className="instanceCreation" style={{ paddingBottom: "20px" }}>
             <TextField
               onChange={(e) => filterSecrets(e)}
               style={{ width: "70%" }}

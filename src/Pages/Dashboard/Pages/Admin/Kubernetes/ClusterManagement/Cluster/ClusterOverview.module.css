@@ -86,3 +86,10 @@
 .tooltip-container a i {
   text-decoration: none;
 }
+
+@media (max-width: 899.95px) {
+    .cardsRow > * {
+        width: 100% !important;
+        margin-bottom: 8px !important;
+    }
+}

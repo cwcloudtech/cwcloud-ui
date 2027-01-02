@@ -243,7 +243,7 @@ function ContactForms(props: ContactFormsProps) {
                 name={selectedForm?.name}
                 loading={loadingDelete}
             />
-             <Row style={{ paddingBottom: "20px" }}>
+             <Row className="gy-3" style={{ paddingBottom: "20px" }}>
                 <Col md="11">
                     <TextField
                         onChange={(e) => filterForms(e)}

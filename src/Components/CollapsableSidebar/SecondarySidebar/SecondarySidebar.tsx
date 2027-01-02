@@ -1,6 +1,7 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { useLocation } from "react-router-dom";
+import { FiChevronDown, FiChevronLeft, FiChevronRight, FiChevronUp } from "react-icons/fi";
 import GlobalContext from "../../../Context/GlobalContext";
 import { SidebarContext } from "../../../Context/SidebarContext";
 import { useSidebar } from "../../../Hooks/useSidebar";
@@ -37,10 +38,21 @@ interface SecondarySidebarProps {
 function SecondarySidebar({ title, storageKey, children }: SecondarySidebarProps) {
   const sidebar = useSidebar();
   const { counterpart } = useContext(GlobalContext);
-  const [open, setOpen] = useState(() => !readCollapsed(storageKey));
+  const { pathname } = useLocation();
+  const { mobile } = sidebar;
+  const [expanded, setExpanded] = useState(() => !readCollapsed(storageKey));
+  // On a phone the panel is above the page: folded at first, and after each choice.
+  const [unfolded, setUnfolded] = useState(false);
+  const open = mobile ? unfolded : expanded;
+
+  useEffect(() => setUnfolded(false), [pathname]);
 
   const setPanelOpen = (value: boolean) => {
-    setOpen(value);
+    if (mobile) {
+      setUnfolded(value);
+      return;
+    }
+    setExpanded(value);
     writeCollapsed(storageKey, !value);
   };
 
@@ -64,14 +76,16 @@ function SecondarySidebar({ title, storageKey, children }: SecondarySidebarProps
             onClick={() => setPanelOpen(!open)}
             aria-label={toggleLabel}
           >
-            {open ? <FiChevronLeft /> : <FiChevronRight />}
+            {mobile ? (open ? <FiChevronUp /> : <FiChevronDown />) : open ? <FiChevronLeft /> : <FiChevronRight />}
           </button>
         </Tooltip>
-        {open && title && <span className={styles.title}>{title}</span>}
+        {(mobile || (open && title)) && <span className={styles.title}>{title || toggleLabel}</span>}
       </div>
-      <SidebarContext.Provider value={panelContext}>
-        {typeof children === "function" ? children(open) : children}
-      </SidebarContext.Provider>
+      {(open || !mobile) && (
+        <SidebarContext.Provider value={panelContext}>
+          {typeof children === "function" ? children(open) : children}
+        </SidebarContext.Provider>
+      )}
     </aside>,
     sidebar.secondarySlot
   );

@@ -238,7 +238,7 @@ export default function Services(props: ServicesProps) {
       />
       <Row>
         <Col>
-          <div style={{ paddingBottom: "20px", display: "flex", alignItems:"center", justifyContent: "space-between" }}>
+          <div className="instanceCreation" style={{ paddingBottom: "20px" }}>
             <TextField
               onChange={(e) => filterConfigMaps(e)}
               style={{ width: "70%" }}

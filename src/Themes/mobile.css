@@ -1,0 +1,95 @@
+.cw-actions {
+    padding-right: 30px !important;
+}
+
+/* Phones and small tablets: what the pages share. The sidebar is a drawer under the same
+   width (Context/SidebarContext.tsx), and each component has its own rules in its file. */
+@media (max-width: 899.95px) {
+    body {
+        overflow-wrap: break-word;
+    }
+
+    /* iOS zooms in the page when the text of the focused field is smaller */
+    .cw-input,
+    .form-control,
+    .form-select,
+    .MuiInputBase-input {
+        font-size: 16px !important;
+    }
+
+    /* a list: its search on a line, then its actions */
+    .instanceCreation,
+    .envCreation,
+    .cw-wrap {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .instanceCreation > .MuiTextField-root,
+    .instanceCreation > .MuiFormControl-root,
+    .envCreation > .MuiTextField-root {
+        flex: 1 1 100%;
+    }
+
+    .cw-toolbar-button {
+        margin-left: 0 !important;
+    }
+
+    .cw-toolbar-button + .cw-toolbar-button {
+        margin-left: 8px !important;
+    }
+
+    .cw-wrap > * {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    /* the actions of an instance go under its name */
+    .cw-actions {
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px;
+        padding-right: 12px !important;
+        margin-top: 12px;
+    }
+
+    .cw-card-row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .cw-card-row:first-child {
+        margin-top: 12px;
+    }
+
+    .formContainer {
+        padding: 14px 10px;
+    }
+
+    .MuiButton-root {
+        max-width: 100%;
+    }
+
+    /* the cells are cut in their column: the table scrolls to show the others */
+    .MuiDataGrid-cell {
+        overflow: hidden !important;
+        text-overflow: ellipsis;
+    }
+
+    .MuiDataGrid-overlay .MuiButton-root {
+        white-space: normal !important;
+    }
+
+    .MuiDialog-paper {
+        width: calc(100% - 24px) !important;
+        max-height: calc(100% - 24px) !important;
+        margin: 12px !important;
+    }
+
+    .MuiDialogActions-root {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

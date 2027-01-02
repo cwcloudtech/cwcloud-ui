@@ -204,7 +204,7 @@ function IotOverviewPage(props: IotOverviewPageProps) {
             />
             <Row>
                 <Col>
-                <div style={{ paddingBottom: "20px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <div className="instanceCreation" style={{ paddingBottom: "20px" }}>
                         <TextField
                             onChange={(e) => filterObjectTypes(e) }
                             label={context.counterpart('dashboard.iot.inputs.name.placeholder')}

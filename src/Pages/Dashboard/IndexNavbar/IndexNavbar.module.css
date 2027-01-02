@@ -35,16 +35,13 @@
   cursor: pointer;
 }
 
-@media (max-width: 1080px) {
-  .title {
-    margin-left: 50px;
-  }
+.searchLabel {
+  margin-left: 8px;
 }
 
-@media (max-width: 768px) {
-  .separator {
-    margin: 0;
-  }
+/* Only a group for the phones: its columns stay those of the navbar. */
+.selects {
+  display: contents;
 }
 
 @media (min-width: 1080px) {
@@ -53,8 +50,63 @@
   }
 }
 
-@media (max-width: 468px) {
+.menuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--cw-radius-sm);
+  background: none;
+  color: var(--cw-text);
+  font-size: 22px;
+}
+
+/* On a phone: the menu, the title, the search and the profile on a line, then
+   the provider and the region. It stays visible, the menu being only there. */
+@media (max-width: 899.95px) {
+  .container {
+    position: sticky;
+    top: 8px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: 0;
+    padding: 8px 10px;
+  }
+
+  .leftPart,
+  .rightPart {
+    display: contents !important;
+  }
+
   .title {
-    font-size: 20px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+  }
+
+  .searchButton {
+    justify-content: center;
+    width: 40px;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .searchLabel,
+  .separator {
+    display: none;
+  }
+
+  .selects {
+    display: flex;
+    order: 1;
+    flex: 0 0 100%;
+    min-width: 0;
   }
 }

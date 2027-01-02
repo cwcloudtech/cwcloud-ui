@@ -159,7 +159,7 @@ function Settings(props: SettingsProps) {
             </Row>
             <Row style={{ marginTop: '10px'}}>
                 <Col md="7" />
-                <Col xs="4" md="2">
+                <Col xs="12" md="2">
                     <LoadingButton loading={loadingSubmitUserInfo} icon="fa-solid fa-floppy-disk" className={classes.buttonStyle} outline onClick={updateUserInfoHandler} variant="outlined">
                         <Translate content="common.button.save" />
                     </LoadingButton>
@@ -259,7 +259,7 @@ function Settings(props: SettingsProps) {
             </Row>
             <Row style={{ marginTop: '10px'}}>
                 <Col md="7" />
-                <Col xs="4" md="2">
+                <Col xs="12" md="2">
                     <LoadingButton loading={loadingSubmitUserPassword} icon="fa-solid fa-floppy-disk" className={classes.buttonStyle} onClick={ClickResetPasswordHandler}>
                         <Translate content="common.button.save" />
                     </LoadingButton>
@@ -275,7 +275,7 @@ function Settings(props: SettingsProps) {
                 </Col>
             </Row>
             <Row style={{ marginTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Col xs="6" md="3">
+                <Col xs="12" sm="6" md="3" className="mb-2">
                     {context.UserAuthMethods.map(m => m.type).includes('auth_app') ?
                         <LoadingButton
                             color="error"
@@ -290,7 +290,7 @@ function Settings(props: SettingsProps) {
                         </LoadingButton>
                     }
                 </Col>
-                <Col xs="6" md="3">
+                <Col xs="12" sm="6" md="3" className="mb-2">
                     {context.UserAuthMethods.map(m => m.type).includes('security_key') ?
                         <LoadingButton
                             color="error"

@@ -178,3 +178,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* On a phone, a drawer over the page rather than a rail which takes its width. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 989;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 899.95px) {
+  .sidebarCol {
+    position: fixed;
+    left: 0;
+    width: min(280px, 85vw);
+    height: 100dvh;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform var(--cw-transition), visibility var(--cw-transition);
+  }
+
+  .sidebarColExpanded {
+    transform: none;
+    visibility: visible;
+  }
+}

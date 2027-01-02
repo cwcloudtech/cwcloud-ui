@@ -314,7 +314,7 @@ function RegistryOverview() {
                             <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>
                                 <Translate content="dashboard.registryOverview.labels.accessKey" />:
                             </h5>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+                            <div className="cw-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
                                 {!loading ?
                                     <Fragment>
                                         <h6 className="colInlineValue" style={{color: colors.smallTitle[_mode]}}>
@@ -370,7 +370,7 @@ function RegistryOverview() {
                             <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>
                                 <Translate content="dashboard.registryOverview.labels.secretKey" />:
                             </h5>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+                            <div className="cw-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
                                 {!loading ?
                                     <Fragment>
                                         <h6 className="colInlineValue" style={{color: colors.smallTitle[_mode]}}>

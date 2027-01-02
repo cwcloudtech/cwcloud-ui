@@ -4,6 +4,8 @@
     left: calc(50% - 100px);
     box-shadow: rgb(212 218 231 / 40%) 0px 0px 8px 2px;
     width: 400px;
+    border-radius: var(--cw-radius);
+    background-color: var(--cw-surface);
     height: 45px;
     display: flex;
     align-items: center;
@@ -14,5 +16,14 @@
 .selectionText {
     margin: 0;
     font-size: 15px;
+    color: var(--cw-text);
     margin-left: 10px;
+}
+
+@media (max-width: 899.95px) {
+    .selectionDeleteContainer {
+        left: 10px;
+        right: 10px;
+        width: auto;
+    }
 }

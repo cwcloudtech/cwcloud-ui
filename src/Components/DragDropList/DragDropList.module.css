@@ -34,3 +34,21 @@
     margin: 0px 0px 0px 0px;
     padding: 0px 0px 0px 0px;
 }
+
+/* on a phone one list is above the other, with the buttons side by side */
+@media (max-width: 899.95px) {
+    .moveButtons {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .moveButtons > div {
+        width: auto;
+    }
+
+    .moveButtons button {
+        min-width: 40px;
+        transform: rotate(90deg);
+    }
+}

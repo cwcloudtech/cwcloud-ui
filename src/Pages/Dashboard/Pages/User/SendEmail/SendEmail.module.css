@@ -63,3 +63,18 @@
     margin-left: 0;
     margin-right: 0;
   }
+
+  @media (max-width: 899.95px) {
+    /* the toolbar takes several lines there: the editor fills what is left of the height */
+    .quillWrapper :global(.quill) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .quillWrapper :global(.ql-container.ql-snow) {
+      flex: 1;
+      height: auto !important;
+      min-height: 0;
+    }
+  }

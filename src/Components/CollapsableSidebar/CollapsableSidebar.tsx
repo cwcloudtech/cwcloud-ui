@@ -1,6 +1,6 @@
 import { useContext, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom";
+import { FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
 import classes from "./CollapsableSidebar.module.css";
 import GlobalContext from "../../Context/GlobalContext";
 import { useSidebar } from "../../Hooks/useSidebar";
@@ -9,27 +9,35 @@ import logoimage, { isExternalLogo } from "../../utils/customizedLogo";
 import lightLogo from "../../assets/images/cwcloud-whitemode.png";
 import darkLogo from "../../assets/images/cwcloud-darkmode.png";
 
-const MOBILE_QUERY = "(max-width: 899.95px)";
-
 interface CollapsableSidebarProps {
   children: React.ReactNode;
 }
 
 // Same sidebar as cwclock: an icon rail that expands with labels, the toggle
-// button right below the logo and before the navigation items.
+// button right below the logo and before the navigation items. On a phone it is
+// a drawer over the page, which the button of the navbar opens.
 function CollapsableSidebar(props: CollapsableSidebarProps) {
-  const { open, handleDrawerClose, handleDrawerOpen } = useSidebar();
+  const { open, mobile, handleDrawerClose, handleDrawerOpen } = useSidebar();
+  const { pathname } = useLocation();
   const context = useContext(GlobalContext);
   const isEnglish = context.language !== "fr";
 
   useEffect(() => {
-    const media = window.matchMedia(MOBILE_QUERY);
-    if (media.matches) handleDrawerClose();
-    const onChange = (e: any) => e.matches && handleDrawerClose();
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
+    if (mobile) handleDrawerClose();
     //eslint-disable-next-line
-  }, []);
+  }, [pathname, mobile]);
+
+  useEffect(() => {
+    if (!mobile || !open) return;
+    const onKeyDown = (e: KeyboardEvent) => e.key === "Escape" && handleDrawerClose();
+    window.addEventListener("keydown", onKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "";
+    };
+    //eslint-disable-next-line
+  }, [mobile, open]);
 
   const expandedLogo = logoimage(context.mode === "dark" ? darkLogo : lightLogo);
   const collapsedLogo = logoimage("/favicon.ico");
@@ -41,6 +49,8 @@ function CollapsableSidebar(props: CollapsableSidebarProps) {
     : isEnglish ? "Expand sidebar" : "Déplier le menu";
 
   return (
+    <>
+    {mobile && open && <div className={classes.backdrop} onClick={handleDrawerClose} aria-hidden="true" />}
     <aside className={`${classes.sidebarCol} ${open ? classes.sidebarColExpanded : ""} ${classes.noScrollbar}`}>
       <div className={classes.logoBlock}>
         {open ? (
@@ -68,11 +78,12 @@ function CollapsableSidebar(props: CollapsableSidebarProps) {
           onClick={open ? handleDrawerClose : handleDrawerOpen}
           aria-label={toggleLabel}
         >
-          {open ? <FaChevronLeft /> : <FaChevronRight />}
+          {mobile ? <FaTimes /> : open ? <FaChevronLeft /> : <FaChevronRight />}
         </button>
       </Tooltip>
       <nav className={classes.nav}>{props.children}</nav>
     </aside>
+    </>
   );
 }
 

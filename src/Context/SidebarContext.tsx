@@ -1,6 +1,10 @@
 import React, { createContext } from "react";
+import { useMediaQuery } from "@mui/material";
 
 export const SidebarContext = createContext<any>(undefined);
+
+// Below this width the sidebar is a drawer over the page, opened from the navbar.
+const MOBILE_QUERY = "(max-width: 899.95px)";
 
 const STORAGE_KEY = "cwcloudSidebarExpanded";
 
@@ -26,26 +30,33 @@ interface SidebarProviderProps {
 
 export const SidebarProvider = ({ children }: SidebarProviderProps) => {
   // Collapsed icon rail by default, like cwclock; the choice is remembered.
-  const [open, setOpen] = React.useState(readExpanded);
+  const [expanded, setExpanded] = React.useState(readExpanded);
+  // On a phone the drawer is closed at first, whatever was chosen on a computer.
+  const mobile = useMediaQuery(MOBILE_QUERY, { noSsr: true });
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const open = mobile ? drawerOpen : expanded;
   const drawerWidth = 240;
   // DOM node right after the main sidebar where a page can render its own
   // second sidebar (CWAI conversations, Kubernetes cluster navigation).
   const [secondarySlot, setSecondarySlot] = React.useState<any>(null);
 
-  const handleDrawerOpen = () => {
-    setOpen(true);
-    writeExpanded(true);
+  const setSidebarOpen = (value: boolean) => {
+    if (mobile) {
+      setDrawerOpen(value);
+      return;
+    }
+    setExpanded(value);
+    writeExpanded(value);
   };
 
-  const handleDrawerClose = () => {
-    setOpen(false);
-    writeExpanded(false);
-  };
+  const handleDrawerOpen = () => setSidebarOpen(true);
+  const handleDrawerClose = () => setSidebarOpen(false);
 
   return (
     <SidebarContext.Provider
       value={{
         open,
+        mobile,
         drawerWidth,
         handleDrawerOpen,
         handleDrawerClose,

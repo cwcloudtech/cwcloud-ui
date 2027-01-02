@@ -260,7 +260,7 @@ function ProjectOverview() {
                                         <Translate style={{color: colors.secondText[_mode]}} content="dashboard.projectOverview.fields.instances.hint" />
                                 </h6>
                             </Col>
-                            <Col xs="4" md="4" className="row">
+                            <Col xs="12" md="4" className="row">
                                 <LoadingButton icon="fa-solid fa-link"
                                     color="warning"
                                     onClick={() => navigate(`/instances/attach/${project.id}`)}

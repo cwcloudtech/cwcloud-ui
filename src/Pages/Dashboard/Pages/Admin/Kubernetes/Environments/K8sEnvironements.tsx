@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useRef, useState } from "react";
 import LoadingButton from "../../../../../../Components/LoadingButton/LoadingButton";
 import DataTable from "../../../../../../Components/Table/DataTable";
 import { Link, useNavigate } from "react-router-dom";
-import classes from "./K8sEnvironements.module.css";
 import { Row, Col } from "reactstrap";
 import GlobalContext from "../../../../../../Context/GlobalContext";
 import formateDate from "../../../../../../utils/FormateDate";
@@ -258,7 +257,7 @@ export default function K8sEnvironements(props: K8sEnvironementsProps) {
         <Col>
           <div
             style={{ paddingBottom: "20px" }}
-            className={classes.clusterCreation}
+            className="instanceCreation"
           >
             <TextField
               onChange={(e) => filterEnvs(e)}

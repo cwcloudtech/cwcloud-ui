@@ -281,13 +281,13 @@ function BucketOverview() {
                         </Col>
                     </Row>
                     <Row style={{ marginLeft: "15px", marginRight: "15px" }}>
-                        <Col xs="6" md="6" className="row">
+                        <Col xs="12" md="6" className="row">
                             <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Bucket ID:</h5>
                             <h6 className="colInlineValue" style={{color: colors.smallTitle[_mode]}}>{
                                 !loading && bucket?.name ? cloudResourceName(bucket) : <Skeleton style={{opacity: colors.opacity[_mode]}}  />
                             }</h6>
                         </Col>
-                        <Col xs="6" md="6" className="row">
+                        <Col xs="12" md="6" className="row">
                             <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Bucket Endpoint:</h5>
                             <div style={{ display: "flex", alignItems: 'center' }}>
                                 <h6 className="colInlineValue" style={{color: colors.smallTitle[_mode]}}>{
@@ -314,7 +314,7 @@ function BucketOverview() {
                     <Row style={{ marginLeft: "15px" }}>
                         {(loading || bucket.access_key) && <Col xs="12" md="5" className="row">
                             <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Access Key:</h5>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+                            <div className="cw-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
                                 {!loading ?
                                     <Fragment>
                                         <h6 className="colInlineValue" style={{color: colors.smallTitle[_mode]}}>
@@ -368,7 +368,7 @@ function BucketOverview() {
                         </Col>}
                         {(loading || bucket.secret_key) && <Col xs="12" md="5" className="row">
                             <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Secret Key:</h5>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
+                            <div className="cw-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}>
                                 {!loading ?
                                     <Fragment>
                                         <h6 className="colInlineValue" style={{color: colors.smallTitle[_mode]}}>

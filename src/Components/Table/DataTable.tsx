@@ -3,7 +3,7 @@ import { DataGrid } from '@mui/x-data-grid';
 import { CheckBox } from '@mui/icons-material';
 import classes from './Table.module.css';
 import CustomDeleteIcon from '../CustomIcon/CustomDeleteIcon'
-import { Stack } from '@mui/material';
+import { Stack, useMediaQuery } from '@mui/material';
 import LoadingButton from '../LoadingButton/LoadingButton';
 import GlobalContext from '../../Context/GlobalContext';
 import colors from "../../Context/Colors";
@@ -33,7 +33,19 @@ interface DataTableProps {
   loading?: boolean;
 }
 
+//? on a phone the columns keep a width one can read, and the table scrolls
+const MOBILE_COLUMN_WIDTH = 150;
+const MOBILE_ID_WIDTH = 70;
+
 const DataTable = (props: DataTableProps) => {
+    const mobile = useMediaQuery('(max-width: 899.95px)', { noSsr: true });
+    const columns = mobile
+        ? props.columns.map((column: any) => {
+            if (column.field === 'id' && column.width > MOBILE_ID_WIDTH && props.rows?.every((row: any) => String(row.id).length < 8))
+                return { ...column, width: MOBILE_ID_WIDTH, minWidth: MOBILE_ID_WIDTH };
+            return column.flex && !column.minWidth ? { ...column, minWidth: MOBILE_COLUMN_WIDTH } : column;
+        })
+        : props.columns;
     const { counterpart } = useContext(GlobalContext);
     const context = useContext(GlobalContext);
     const _mode = context.mode;
@@ -67,7 +79,7 @@ const DataTable = (props: DataTableProps) => {
                 onSelectionModelChange={(e) => { setSelectedItems(e) }}
                 rows={props.rows}
                 selectionModel={selectedItems}
-                columns={props.columns}
+                columns={columns}
                 disableColumnSelector
                 disableSelectionOnClick
                 checkboxSelection={props.checkboxSelection}

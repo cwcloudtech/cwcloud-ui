@@ -261,7 +261,7 @@ function InstanceOverview() {
                         </div>
                     </Col>
                     {!loading && 
-                         <Col style={{ paddingRight: "30px"}} className="colElement">
+                         <Col className="colElement cw-actions">
                             {
                                 context.user!.is_admin &&
                                     <LoadingButton icon="fa-solid fa-arrow-up-right-dots" className="cw-toolbar-button" style={{ marginRight: "15px" }} onClick={() => setShowUpgradeOfferModal(true)}>

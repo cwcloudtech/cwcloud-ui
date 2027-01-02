@@ -75,12 +75,22 @@
   color: var(--cw-primary);
 }
 
+/* On a phone: a foldable block of the page, under the navbar. */
 @media (max-width: 899.95px) {
-  .panel {
-    width: 220px;
+  .slot {
+    position: static;
+    height: auto;
+    margin-top: 12px;
   }
 
+  .panel,
   .panelCollapsed {
-    width: 48px;
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    padding: var(--cw-spacing-sm);
+    align-items: stretch;
+    border: 1px solid var(--cw-border);
+    border-radius: var(--cw-radius);
   }
 }

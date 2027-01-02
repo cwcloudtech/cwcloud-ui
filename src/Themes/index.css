@@ -856,3 +856,8 @@ a:hover {
 .MuiIconButton-root {
     border-radius: var(--cw-radius-sm) !important;
 }
+
+/* the label floats over the field: the placeholder would be written twice */
+.form-floating > .form-control::placeholder {
+    color: transparent !important;
+}
