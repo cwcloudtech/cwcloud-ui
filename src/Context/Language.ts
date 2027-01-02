@@ -106,6 +106,7 @@ export const englishLanguage = {
         "registry_not_found": "Registry not found",
         "registry_not_ready": "This registry isn't ready yet",
         "bucket_not_ready": "This bucket isn't ready yet",
+        "no_dedicated_credentials": "This resource has no user of its own at its provider, so it can't have keys: create a new one, then copy the content to it",
         "no_credentials_to_explore": "There are no access key and secret key to read the content",
         "credentials_refused": "The cloud provider refused the keys: renew them",
         "object_not_found": "This file doesn't exist",
@@ -1668,12 +1669,14 @@ export const englishLanguage = {
                 open: "Open",
                 reboot: "Reboot",
                 delete: "Delete bucket",
+                createKeys: "Create the keys",
                 transfer: "Transfer bucket",
                 refresh: "Refresh"
             },
             message: {
                 successDelete: "Bucket successfully deleted",
                 successUpdate: "Bucket successfully updated",
+                successCreateKeys: "The keys of the bucket have been created",
                 successRefresh: "Bucket state successfully refreshed",
             }
         },
@@ -2811,6 +2814,7 @@ export const frenchLanguage = {
         "registry_not_found": "Registry introuvable",
         "registry_not_ready": "Cette registry n'est pas encore prête",
         "bucket_not_ready": "Ce bucket n'est pas encore prêt",
+        "no_dedicated_credentials": "Cette ressource n'a pas son propre utilisateur chez le fournisseur, elle ne peut donc pas avoir de clefs : créez-en une nouvelle, puis copiez-y le contenu",
         "no_credentials_to_explore": "Il n'y a pas d'access key et de secret key pour lire le contenu",
         "credentials_refused": "Le fournisseur cloud a refusé les clefs : renouvelez-les",
         "object_not_found": "Ce fichier n'existe pas",
@@ -4362,12 +4366,14 @@ export const frenchLanguage = {
                 open: "Ouvrir",
                 reboot: "Redémarrer",
                 delete: "Supprimer le bucket",
+                createKeys: "Créer les clefs",
                 transfer: "Transférer le bucket",
                 refresh: "Rafraîchir"
             },
             message: {
                 successDelete: "Bucket supprimée avec succès",
                 successUpdate: "Bucket mise à jour avec succès",
+                successCreateKeys: "Les clefs du bucket ont été créées",
                 successRefresh: "Etat de bucket est rafraichi avec succès"
             }
         },

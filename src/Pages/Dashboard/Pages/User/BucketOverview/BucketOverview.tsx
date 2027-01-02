@@ -99,13 +99,16 @@ function BucketOverview() {
         })
     }
 
+    //? without any keys, the same call creates them
+    const hasKeys = Boolean(bucket.access_key || bucket.secret_key)
+
     const updateBucketCredentialsHandler = () => {
         setloadingUpdate(true)
         var api_url = is_admin
             ? `/admin/bucket/${bucket.id}`
             : `/bucket/${context.selectedProvider.name}/${context.region.name}/${bucket.id}`
         axios.patch(api_url, { update_creds: true }).then(response => {
-            toast.success(context.counterpart('dashboard.bucketOverview.message.successUpdate'))
+            toast.success(context.counterpart(`dashboard.bucketOverview.message.${hasKeys ? 'successUpdate' : 'successCreateKeys'}`))
             fetchBucket()
             setloadingUpdate(false)
         }).catch((err: any) => {
@@ -417,15 +420,16 @@ function BucketOverview() {
                                 }
                             </div>
                         </Col>}
-                        {(!loading && (bucket.access_key || bucket.secret_key)) && <Col xs="12" md="2" className="row mt-3 mt-md-0"
+                        {(!loading && (hasKeys || bucket.status === 'active')) && <Col xs="12" md={hasKeys ? 2 : 12} className="row mt-3 mt-md-0"
                             style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                            {!hasKeys && <h5 className="textStyle" style={{color: colors.mainText[_mode]}}>Access Key / Secret Key:</h5>}
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: hasKeys ? 'center' : 'flex-start' }}>
                                 <LoadingButton icon="fa-solid fa-key"
                                     loading={loadingUpdate}
-                                    color="warning"
+                                    color={hasKeys ? "warning" : "primary"}
                                     onClick={updateBucketCredentialsHandler}
-                                    style={{ width: '120px', height: '40px' }}>
-                                    <Translate content="common.admin.renewCredentials" />
+                                    style={{ width: hasKeys ? '120px' : '200px', height: '40px' }}>
+                                    <Translate content={hasKeys ? "common.admin.renewCredentials" : "dashboard.bucketOverview.buttons.createKeys"} />
                                 </LoadingButton>
                             </div>
                         </Col>

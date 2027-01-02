@@ -1,4 +1,4 @@
 # Release of cwc which the web cli of the console runs: the "js_wasm" archive of
 # https://gitness.cwcloud.tech/oss/cwcloud/cwc/-/releases (from 1.21.11).
 # Written by the GitOps bump rule of cwc on gitness, at each release.
-version: "1.21.14"
+version: "1.21.15"
