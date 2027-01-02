@@ -14,6 +14,7 @@ const AddInstance = lazy(() => import("./Pages/User/AddInstance/AddInstance"));
 const AddProject = lazy(() => import("./Pages/User/AddProject/AddProject"));
 const AttachInstance = lazy(() => import("./Pages/User/AttachInstance/AttachInstance"));
 const BucketOverview = lazy(() => import("./Pages/User/BucketOverview/BucketOverview"));
+const BucketExplorer = lazy(() => import("./Pages/User/BucketExplorer/BucketExplorer"));
 const BucketsPage = lazy(() => import("./Pages/User/BucketsPage/BucketsPage"));
 const InstanceOverview = lazy(() => import("./Pages/User/InstanceOverview/InstanceOverView"));
 const InstancesPage = lazy(() => import("./Pages/User/InstancesPage/InstancesPage"));
@@ -30,6 +31,7 @@ const UsersPage = lazy(() => import("./Pages/Admin/UsersPage/UsersPage"));
 const Error = lazy(() => import("./Pages/Error/Error"));
 const RegistriesPage = lazy(() => import("./Pages/User/RegistriesPage/RegistriesPage"));
 const RegistryOverview = lazy(() => import("./Pages/User/RegistryOverview/RegistryOverview"));
+const RegistryExplorer = lazy(() => import("./Pages/User/RegistryExplorer/RegistryExplorer"));
 const AdminAddRegistry = lazy(() => import("./Pages/Admin/AdminAddRegistry/AdminAddRegistry"));
 const Credentials = lazy(() => import("./Pages/User/Credentials/Credentials"));
 const Settings = lazy(() => import("./Pages/User/Settings/Settings"));
@@ -161,6 +163,10 @@ function Dashboard() {
                   element={<BucketOverview />}
                 />
                 <Route
+                  path="/admin/bucket/:bucketId/explore"
+                  element={<BucketExplorer />}
+                />
+                <Route
                   path="/admin/registries"
                   element={<RegistriesPage />}
                 />
@@ -171,6 +177,10 @@ function Dashboard() {
                 <Route
                   path="/admin/registry/:registryId"
                   element={<RegistryOverview />}
+                />
+                <Route
+                  path="/admin/registry/:registryId/explore"
+                  element={<RegistryExplorer />}
                 />
                 <Route
                   path="/admin/support"
@@ -294,10 +304,18 @@ function Dashboard() {
                   path="/bucket/:bucketId"
                   element={<BucketOverview />}
                 />
+                <Route
+                  path="/bucket/:bucketId/explore"
+                  element={<BucketExplorer />}
+                />
                 <Route path="/registries" element={<RegistriesPage />} />
                 <Route
                   path="/registry/:registryId"
                   element={<RegistryOverview />}
+                />
+                <Route
+                  path="/registry/:registryId/explore"
+                  element={<RegistryExplorer />}
                 />
                 <Route path="/support" element={<ManageSupport />} />
                 <Route path="/support/:ticketId" element={<Ticket />} />

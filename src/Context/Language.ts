@@ -105,6 +105,15 @@ export const englishLanguage = {
         "registry_updated": "Registry successfully updated",
         "registry_not_found": "Registry not found",
         "registry_not_ready": "This registry isn't ready yet",
+        "bucket_not_ready": "This bucket isn't ready yet",
+        "no_credentials_to_explore": "There are no access key and secret key to read the content",
+        "credentials_refused": "The cloud provider refused the keys: renew them",
+        "object_not_found": "This file doesn't exist",
+        "provide_object_path": "Please provide the path of a file",
+        "invalid_cursor": "Invalid page",
+        "registry_not_explorable": "The registries of this provider can't be explored",
+        "image_not_found": "This image doesn't exist",
+        "invalid_image_name": "Invalid name of image",
         "registry_credentials_to_renew": "This registry has no credentials for docker: renew its credentials to have some",
         "permission_denied": "Permission denied",
         "auth_failed": "Authentication failed",
@@ -1615,6 +1624,33 @@ export const englishLanguage = {
                 successRefresh: "Registry successfully refreshed",
             }
         },
+        explorer: {
+            explore: "Explore",
+            refresh: "Refresh",
+            more: "Load more",
+            loading: "Loading...",
+            empty: "There is nothing here.",
+            copyPull: "Copy the docker pull command",
+            bucket: {
+                back: "Back to the bucket",
+                title: "Bucket content",
+                description: "The folders and the files of your bucket."
+            },
+            registry: {
+                back: "Back to the registry",
+                title: "Registry content",
+                description: "The images of your registry, with their digests and their tags."
+            },
+            table: {
+                name: "Name",
+                size: "Size",
+                updated: "Updated at",
+                actions: "Actions",
+                image: "Image",
+                digest: "Digest",
+                tags: "Tags"
+            }
+        },
         bucketOverview: {
             back: "Back to buckets",
             fields: {
@@ -2774,6 +2810,15 @@ export const frenchLanguage = {
         "registry_updated": "Registry mise à jour avec succès",
         "registry_not_found": "Registry introuvable",
         "registry_not_ready": "Cette registry n'est pas encore prête",
+        "bucket_not_ready": "Ce bucket n'est pas encore prêt",
+        "no_credentials_to_explore": "Il n'y a pas d'access key et de secret key pour lire le contenu",
+        "credentials_refused": "Le fournisseur cloud a refusé les clefs : renouvelez-les",
+        "object_not_found": "Ce fichier n'existe pas",
+        "provide_object_path": "Veuillez indiquer le chemin d'un fichier",
+        "invalid_cursor": "Page invalide",
+        "registry_not_explorable": "Les registries de ce fournisseur ne peuvent pas être explorées",
+        "image_not_found": "Cette image n'existe pas",
+        "invalid_image_name": "Nom d'image invalide",
         "registry_credentials_to_renew": "Cette registry n'a pas d'identifiants pour docker : renouvelez ses credentials pour en avoir",
         "permission_denied": "Autorisation refusée",
         "auth_failed": "Échec de l'authentification",
@@ -4271,6 +4316,33 @@ export const frenchLanguage = {
             message: {
                 successDelete: "Registry supprimée avec succès",
                 successUpdate: "Registry mise à jour avec succès"
+            }
+        },
+        explorer: {
+            explore: "Explorer",
+            refresh: "Rafraîchir",
+            more: "Afficher la suite",
+            loading: "Chargement...",
+            empty: "Il n'y a rien ici.",
+            copyPull: "Copier la commande docker pull",
+            bucket: {
+                back: "Retour au bucket",
+                title: "Contenu du bucket",
+                description: "Les dossiers et les fichiers de votre bucket."
+            },
+            registry: {
+                back: "Retour à la registry",
+                title: "Contenu de la registry",
+                description: "Les images de votre registry, avec leurs empreintes et leurs tags."
+            },
+            table: {
+                name: "Nom",
+                size: "Taille",
+                updated: "Modifié le",
+                actions: "Actions",
+                image: "Image",
+                digest: "Empreinte (sha)",
+                tags: "Tags"
             }
         },
         bucketOverview: {

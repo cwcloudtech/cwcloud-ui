@@ -20,6 +20,8 @@ import { TextField } from "@mui/material";
 import InputAdornment from '@mui/material/InputAdornment';
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import CustomDeleteIcon from "../../../../../Components/CustomIcon/CustomDeleteIcon";
+import CustomExploreIcon from "../../../../../Components/CustomIcon/CustomExploreIcon";
+import { canExplore, explorerLink } from "../../../../../utils/explorer";
 import type { GridColDef } from "@mui/x-data-grid";
 
 interface RegistriesPageProps {
@@ -52,7 +54,13 @@ function RegistriesPage(props: RegistriesPageProps) {
                     e.stopPropagation();
                     preDeleteHandler(params.id)
                 };
-                return <CustomDeleteIcon onClick={onClick} />
+                return <>
+                    {canExplore(params.row) && <CustomExploreIcon onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(explorerLink('registry', params.id, is_admin))
+                    }} />}
+                    <CustomDeleteIcon onClick={onClick} />
+                </>
             }
         }
     ];

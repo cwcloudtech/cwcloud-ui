@@ -11,6 +11,7 @@ import { toast } from 'react-toastify';
 import GlobalContext from '../../../../../Context/GlobalContext';
 import Skeleton from 'react-loading-skeleton';
 import Translate from '../../../../../Components/Translate/Translate';
+import { canExplore, explorerLink } from '../../../../../utils/explorer';
 import DeleteModal from '../../../../../Components/Modal/DeleteModal';
 import LoadingButton from '../../../../../Components/LoadingButton/LoadingButton';
 import TransferBucketModal from '../../../../../Components/Modal/TransferModals/TransferBucketModal';
@@ -192,11 +193,14 @@ function BucketOverview() {
                 </NavLink>
             </div>
             {
-                is_admin &&
+                (is_admin || canExplore(bucket)) &&
                 <div className="colElement">
-                    <LoadingButton loading={loadingRefresh} icon="fa-solid fa-rotate" onClick={refreshBucketStateHandler} outline style={{ width: "150px", height: "25px", padding: "0", margin: "0", marginRight: '10px' }} className="blueBtn">
+                    {canExplore(bucket) && <LoadingButton icon="fa-regular fa-folder-open" onClick={() => navigate(explorerLink('bucket', bucket.id, is_admin))} outline style={{ width: "150px", height: "25px", padding: "0", margin: "0", marginRight: '10px' }} className="blueBtn">
+                        <Translate content="dashboard.explorer.explore" />
+                    </LoadingButton>}
+                    {is_admin && <LoadingButton loading={loadingRefresh} icon="fa-solid fa-rotate" onClick={refreshBucketStateHandler} outline style={{ width: "150px", height: "25px", padding: "0", margin: "0", marginRight: '10px' }} className="blueBtn">
                         <Translate content="dashboard.bucketOverview.buttons.refresh" />
-                    </LoadingButton>
+                    </LoadingButton>}
                 </div>
             }
             <div className="row">

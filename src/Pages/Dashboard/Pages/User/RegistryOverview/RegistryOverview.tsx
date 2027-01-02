@@ -11,6 +11,7 @@ import { toast } from 'react-toastify';
 import GlobalContext from '../../../../../Context/GlobalContext';
 import Skeleton from 'react-loading-skeleton';
 import Translate from '../../../../../Components/Translate/Translate';
+import { canExplore, explorerLink } from '../../../../../utils/explorer';
 import DeleteModal from '../../../../../Components/Modal/DeleteModal';
 import LoadingButton from '../../../../../Components/LoadingButton/LoadingButton';
 import colors from '../../../../../Context/Colors';
@@ -190,11 +191,14 @@ function RegistryOverview() {
                 </NavLink>
             </div>
             {
-                is_admin &&
+                (is_admin || canExplore(registry)) &&
                 <div className="colElement">
-                    <LoadingButton loading={loadingRefresh} icon="fa-solid fa-rotate" onClick={refreshRegistryStateHandler} outline style={{ width: "150px", height: "25px", padding: "0", margin: "0", marginRight: '10px' }} className="blueBtn">
+                    {canExplore(registry) && <LoadingButton icon="fa-regular fa-folder-open" onClick={() => navigate(explorerLink('registry', registry.id, is_admin))} outline style={{ width: "150px", height: "25px", padding: "0", margin: "0", marginRight: '10px' }} className="blueBtn">
+                        <Translate content="dashboard.explorer.explore" />
+                    </LoadingButton>}
+                    {is_admin && <LoadingButton loading={loadingRefresh} icon="fa-solid fa-rotate" onClick={refreshRegistryStateHandler} outline style={{ width: "150px", height: "25px", padding: "0", margin: "0", marginRight: '10px' }} className="blueBtn">
                         <Translate content="dashboard.registryOverview.buttons.refresh" />
-                    </LoadingButton>
+                    </LoadingButton>}
                 </div>
             }
             <div className="row">
